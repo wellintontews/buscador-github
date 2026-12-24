@@ -4,141 +4,215 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Buscador de projetos</title>
+<meta name="description" content="Busque projetos do GitHub em português e leia uma explicação do que cada um faz.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M21 21l8 8' stroke='%23201d18' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='13' cy='13' r='10.5' fill='%23ffc933' stroke='%23201d18' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&family=Gabarito:wght@500..700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#0b0b0b,#f4f4f4);--mute:light-dark(#5c5c5c,#a6a6a6);--rule:light-dark(#d6d6d6,#333);--soft:light-dark(#f1f1f1,#1b1b1b);--red:#e4002b;--redtext:light-dark(#c80026,#ff5a72)}
+:root{color-scheme:light dark;
+ --bg:light-dark(#fff,#171614);--ink:light-dark(#201d18,#f5f2ec);--mute:light-dark(#625c52,#b5afa4);
+ --rule:light-dark(#e3e1dc,#38352f);--soft:light-dark(#f4f4f2,#24221f);--sel:light-dark(#fff2c7,#3b3214);
+ --sol:#ffc933;--tinta:#201d18;--ok:light-dark(#17693a,#7fd69c);--r:14px;--topo:76px}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
-h1,h2,h3,p,ul{margin:0}
-h1,h2,.stars b,.logo{font-stretch:112%;font-weight:800;letter-spacing:-.015em}
+html{scrollbar-color:var(--mute) transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4,p,ul,dl,dd{margin:0}
+h1,h2,h3,.marca{font-family:Gabarito,Figtree,"Segoe UI",sans-serif;font-weight:600;line-height:1.15;letter-spacing:-.01em}
 a{color:inherit}
 button,input,select{font:inherit;color:inherit}
+button,select,label{cursor:pointer}
+svg{flex:none}
+::selection{background:var(--sol);color:var(--tinta)}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 #titulo:focus{outline:0}
 [hidden]{display:none!important}
-.wrap{max-width:1240px;margin:auto}
-.band{padding-inline:max(5vw,16px)}
+.wrap{max-width:1360px;margin:auto}
+.band{padding-inline:max(4vw,16px)}
 
-/* Busca */
-header{background:var(--red);color:#fff;padding-block:clamp(24px,4vw,44px)}
-header :focus-visible{outline-color:#fff}
-h1{font-size:clamp(32px,5vw,52px);line-height:1.05;text-wrap:balance}
-form{display:flex;margin-top:22px;background:#fff;border:3px solid #0b0b0b}
-form:focus-within{outline:3px solid #fff;outline-offset:2px}
-form input{flex:1;height:64px;padding:0 20px;border:0;background:none;color:#0b0b0b;font-size:clamp(18px,2.4vw,24px);outline:0}
-form input::placeholder{color:#6a6a6a}
-form button{border:0;background:#0b0b0b;color:#fff;padding:0 clamp(18px,3vw,40px);font-weight:700;cursor:pointer}
-form button:hover{background:#333}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.chips button{min-height:44px;padding:0 16px;border:2px solid #fff;background:none;color:#fff;font-weight:600;cursor:pointer}
-.chips button:hover{background:#fff;color:#0b0b0b}
-body.home header{min-height:62vh;display:grid;align-items:center}
-body.home h1{font-size:clamp(38px,7vw,84px);max-width:13ch}
-body.buscou h1{font-size:24px}
-body.buscou form{margin-top:12px}
-body.buscou .chips{display:none}
+/* Topo e busca */
+.marca{display:inline-flex;align-items:center;gap:10px;font-size:20px;text-decoration:none;min-height:44px}
+form{display:flex;align-items:center;background:var(--bg);border:2px solid var(--ink);border-radius:var(--r);padding:5px}
+form:focus-within{box-shadow:0 0 0 4px var(--sol)}
+form input{flex:1;height:52px;padding:0 14px;border:0;background:none;font-size:19px;outline:0}
+form input::placeholder{color:var(--mute);opacity:1}
+form input::-webkit-search-cancel-button{cursor:pointer}
+form button{height:52px;padding:0 26px;border:0;border-radius:9px;background:var(--sol);color:var(--tinta);font-weight:700}
+form button:hover{background:#ffd860}
+form button:active{background:#f0b91c}
+.home header{padding-top:20px}
+.home .topo{display:block}
+.home form{max-width:760px;margin-top:24px}
+.intro{padding-top:clamp(20px,4vh,48px)}
+h1{font-size:clamp(34px,4.6vw,56px);line-height:1.04;letter-spacing:-.02em;max-width:24ch;text-wrap:balance}
+.intro p{margin-top:12px;font-size:18px;color:var(--mute);max-width:56ch}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;margin-top:10px;color:var(--mute)}
+.chips button{min-height:44px;padding:0;border:0;background:none;color:var(--ink);text-decoration:underline;text-decoration-color:var(--sol);text-decoration-thickness:3px;text-underline-offset:5px}
+.chips button:hover{text-decoration-color:var(--ink)}
+.buscou header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+.buscou .topo{display:grid;grid-template-columns:auto minmax(0,760px);justify-content:start;gap:32px;align-items:center;height:var(--topo)}
+.buscou .intro,.buscou .chips{display:none}
+.buscou form{padding:3px}
+.buscou form input{height:44px;font-size:17px}.buscou form button{height:44px;padding:0 20px}
 
-/* Passos da tela inicial */
-.passos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;padding-block:clamp(28px,4vw,56px)}
-.passos h2{font-size:21px;line-height:1.2;border-top:4px solid var(--ink);padding-top:14px;margin-bottom:6px}
-.passos p{color:var(--mute)}
+/* Temas */
+.temas{padding-block:clamp(28px,5vh,48px) 56px}
+.temas h2{font-size:24px;margin-bottom:16px}
+.grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.tema{display:flex;flex-direction:column;height:236px;padding:16px 0 0 18px;border-radius:var(--r);background:var(--c);color:var(--tinta);text-decoration:none;overflow:hidden}
+.tema strong{font:600 20px/1.15 Gabarito,Figtree,sans-serif;padding-right:16px}
+.tema span{font-size:13px;margin-top:2px;padding-right:16px}
+.tema img{display:block;width:100%;flex:1;min-height:0;margin-top:14px;object-fit:cover;object-position:left top;border-radius:10px 0 0 0;box-shadow:0 0 0 1px rgb(32 29 24/.16);transition:translate .18s ease-out}
+.tema:hover img{translate:-5px -5px}
 
 /* Resultados */
-.barra{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;justify-content:space-between;padding-block:24px 18px}
-.barra h2{font-size:clamp(22px,3vw,32px);line-height:1.1}
-.barra p{color:var(--mute);font-size:15px;margin-top:4px}
-.filtros{display:flex;flex-wrap:wrap;gap:10px}
-.filtros label{display:grid;font-size:13px;color:var(--mute);gap:3px}
-select{height:44px;padding:0 10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:0;max-width:100%}
-.lista{list-style:none;padding:0;border-top:4px solid var(--ink)}
-.lista li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:8px 28px;padding-block:22px;border-bottom:1px solid var(--rule)}
-.stars b{display:block;font-size:26px;line-height:1.1;white-space:nowrap}
-.stars span{font-size:13px;color:var(--mute)}
-.lista h3{font-size:21px;line-height:1.25;font-weight:700;overflow-wrap:anywhere}
-.lista h3 button{all:unset;cursor:pointer}
-.lista h3 button:hover{color:var(--redtext);text-decoration:underline;text-underline-offset:3px}
-.lista h3 button:focus-visible{outline:3px solid var(--ink)}
-.dono{color:var(--mute);font-size:14px}
-.resumo{margin-top:8px;max-width:70ch;overflow-wrap:anywhere}
-.fatos{margin-top:8px;color:var(--mute);font-size:14px}
-.acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--ink);background:none;color:var(--ink);font-weight:600;text-decoration:none;cursor:pointer}
-.btn:hover{background:var(--soft)}
-.btn.forte{background:var(--ink);color:var(--bg)}
-.btn.forte:hover{background:var(--red);border-color:var(--red);color:#fff}
-.mais{display:flex;margin:28px auto 56px}
-.aviso{padding:20px;margin-block:24px;background:var(--soft);border-left:0;max-width:75ch}
-.aviso b{display:block;font-size:19px}
+.barra{padding-block:24px 14px}
+.barra h2{font-size:clamp(24px,3vw,30px);overflow-wrap:anywhere}
+.barra p{color:var(--mute);font-size:14px;margin-top:4px}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+select{height:44px;padding:0 10px;border:1px solid var(--mute);border-radius:10px;background:var(--bg);color:var(--ink);max-width:100%}
+.liga{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border:1px solid var(--mute);border-radius:10px}
+.liga input{width:18px;height:18px;margin:0;accent-color:var(--ink)}
+.liga:has(:checked){background:var(--sel);border-color:var(--ink)}
+select:hover,.liga:hover{border-color:var(--ink)}
+.duas{padding-bottom:56px}
+.lista{list-style:none;padding:0;margin-inline:-12px}
+.lista li{position:relative;display:grid;grid-template-columns:176px minmax(0,1fr);gap:18px;padding:14px 12px;border-radius:var(--r)}
+.lista li:hover{background:var(--soft)}
+.lista li.sel{background:var(--sel)}
+.capa{display:grid;place-items:center;height:118px;border-radius:10px;background:var(--soft);overflow:hidden}
+li:hover .capa,.sel .capa{background:var(--bg)}
+.capa .av{width:52px;height:52px;border-radius:12px}
+.capa .foto{width:100%;height:100%;object-fit:cover;object-position:top;box-shadow:inset 0 0 0 1px var(--rule)}
+.lista h3{font-size:20px;overflow-wrap:anywhere}
+.lista h3 a{text-decoration:none}
+.lista h3 a::after{content:"";position:absolute;inset:0;border-radius:var(--r)}
+.lista h3 a:focus-visible{outline:0}.lista h3 a:focus-visible::after{outline:3px solid var(--ink);outline-offset:-3px}
+.lista h3 small{font:400 14px Figtree,sans-serif;letter-spacing:0;color:var(--mute)}
+.resumo{margin-top:4px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere}
+.fatos{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:6px;color:var(--mute);font-size:14px}
+.fatos span{display:inline-flex;align-items:center;gap:5px}
+.fatos .est{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.fatos .sim{color:var(--ok)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border:1px solid var(--mute);border-radius:10px;background:var(--bg);color:var(--ink);font-weight:600;text-decoration:none}
+.btn:hover{border-color:var(--ink);background:var(--soft)}
+.btn.forte{background:var(--sol);border-color:var(--sol);color:var(--tinta);font-weight:700}
+.btn.forte:hover{background:#ffd860}
+.btn:disabled{opacity:.65;cursor:default}
+.mais{width:100%;margin-top:16px}
+.aviso{padding:22px;margin-top:8px;background:var(--soft);border-radius:var(--r)}
+.aviso b{display:block;font:600 20px/1.2 Gabarito,Figtree,sans-serif;margin-bottom:4px}
 .aviso .btn{margin-top:14px}
-.espera{height:4px;background:var(--rule);overflow:hidden;margin-top:28px}
-.espera::after{content:"";display:block;width:30%;height:100%;background:var(--red);animation:vai 1.1s infinite ease-in-out}
-@keyframes vai{from{transform:translateX(-100%)}to{transform:translateX(340%)}}
+.osso{background:var(--soft);border-radius:8px;animation:pisca 1.2s infinite alternate ease-in-out}
+@keyframes pisca{to{opacity:.45}}
+.fila{display:grid;grid-template-columns:176px minmax(0,1fr);gap:18px;padding-block:14px}
+.fila>.osso{height:118px}
+.linha{height:16px;margin-top:10px}
 
 /* Explicação */
-dialog{margin:0 0 0 auto;width:min(720px,100%);max-width:none;height:100%;max-height:none;border:0;padding:0;background:var(--bg);color:var(--ink);overflow-y:auto;overscroll-behavior:contain}
-dialog::backdrop{background:rgb(0 0 0/.55)}
-.topo{background:var(--red);color:#fff;padding:20px clamp(16px,4vw,36px) 26px}
-.topo :focus-visible{outline-color:#fff}
-.topo button{display:block;margin-left:auto;min-height:44px;padding:0 14px;border:2px solid #fff;background:none;color:#fff;font-weight:600;cursor:pointer}
-.topo h2{font-size:clamp(28px,5vw,42px);line-height:1.05;margin-top:10px;overflow-wrap:anywhere}
-.topo p{margin-top:8px;overflow-wrap:anywhere}
-.corpo{padding:8px clamp(16px,4vw,36px) 40px}
-.corpo section{padding-block:20px;border-bottom:1px solid var(--rule)}
-.corpo h3{font-size:20px;line-height:1.25;margin-bottom:8px}
-.corpo p,.corpo li{max-width:68ch;overflow-wrap:anywhere}
-.corpo p+p{margin-top:10px}
+dialog,.galeria,pre{scrollbar-width:thin}
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);overflow-y:auto;overscroll-behavior:contain}
+dialog:modal{margin:0 0 0 auto;width:min(680px,100%);max-width:none;height:100%;max-height:none}
+dialog::backdrop{background:rgb(20 18 14/.55)}
+.dtopo{position:sticky;top:-1px;z-index:2;display:flex;align-items:center;gap:14px;padding:16px clamp(16px,3vw,28px);background:var(--bg);border-bottom:1px solid var(--rule)}
+.dtopo img{width:48px;height:48px;border-radius:12px;background:var(--soft)}
+.dtopo div{flex:1}
+.dtopo h2{font-size:24px;overflow-wrap:anywhere}
+.dtopo p{color:var(--mute);font-size:14px}
+#fechar{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:var(--soft)}
+#fechar:hover{background:var(--rule)}
+.corpo{padding:18px clamp(16px,3vw,28px) 36px}
+.lema{font-size:19px;line-height:1.45;overflow-wrap:anywhere}
+.acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.galeria{display:flex;gap:10px;margin-top:20px;overflow-x:auto;scroll-snap-type:x proximity;border-radius:var(--r)}
+.galeria a{flex:none;height:250px;max-width:92%;scroll-snap-align:start;border-radius:10px;overflow:hidden;background:var(--soft);box-shadow:inset 0 0 0 1px var(--rule)}
+.galeria a.so{flex:0 1 100%;max-width:100%}
+.galeria img{display:block;height:100%;width:auto;max-width:100%;object-fit:cover;object-position:left top}
+.galeria a.so img{width:100%}
+.galeria a.carrega{position:absolute;visibility:hidden}
+.galeria .osso{width:100%;height:250px}
+.rapidas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:22px;border-block:1px solid var(--rule)}
+.rapidas div{padding:14px 14px 14px 0}
+.rapidas div+div{padding-left:14px;border-left:1px solid var(--rule)}
+.rapidas dt{color:var(--mute);font-size:14px}
+.rapidas dd{font:600 18px/1.25 Gabarito,Figtree,sans-serif;overflow-wrap:anywhere}
+.corpo section{margin-top:26px}
+.corpo h3{font-size:21px;margin-bottom:8px}
+.corpo section p,.corpo li{max-width:66ch;overflow-wrap:anywhere}
+.corpo section p+p{margin-top:10px}
 .corpo ul{padding-left:20px}
-.corpo li+li{margin-top:6px}
-.corpo li::marker{color:var(--red)}
+.corpo li+li{margin-top:7px}
+.corpo li::marker{color:var(--mute)}
 .nota{color:var(--mute);font-size:14px}
-pre{margin:10px 0 0;padding:14px;background:var(--soft);overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
-body.buscou main{min-height:70vh}
+pre{margin:10px 0 0;padding:14px;border-radius:10px;background:var(--soft);overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+.buscou main{min-height:75vh}
 footer{border-top:1px solid var(--rule);padding-block:20px;color:var(--mute);font-size:14px}
-@media(max-width:700px){
- .passos{grid-template-columns:minmax(0,1fr);gap:22px}
- .lista li{grid-template-columns:minmax(0,1fr)}
- .stars{display:flex;align-items:baseline;gap:6px}.stars b{font-size:22px}
- .filtros{width:100%}.filtros label{flex:1 1 130px}select{width:100%}
- form input{height:56px;padding:0 14px}
+
+@media(min-width:1080px){
+ .duas.com{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+ dialog:not(:modal){position:sticky;top:calc(var(--topo) + 16px);width:auto;max-width:none;margin:0;height:calc(100dvh - var(--topo) - 32px);max-height:none;border:1px solid var(--rule);border-radius:var(--r)}
+ dialog:not(:modal) #fechar{display:none}
+ .duas.com .lista li,.duas.com .fila{grid-template-columns:150px minmax(0,1fr);gap:16px}
+ .duas.com .capa{height:104px}
 }
-@media(prefers-reduced-motion:reduce){.espera::after{animation:none;width:100%}}
+@media(max-width:1079px){.grade{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){
+ :root{--topo:68px}
+ .grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .tema{height:190px;padding:12px 0 0 12px}.tema strong{font-size:17px}
+ .buscou .topo{grid-template-columns:auto minmax(0,1fr);gap:10px}
+ .buscou .marca span{display:none}
+ .buscou form button{padding:0 14px}.buscou form input{padding:0 10px;font-size:16px}
+ form button{padding:0 18px}form input{font-size:17px}
+ .lista li,.fila{grid-template-columns:104px minmax(0,1fr);gap:12px}
+ .capa,.fila>.osso{height:104px}
+ .filtros>*{flex:1 1 140px}.liga{flex-basis:100%}
+ .galeria a,.galeria .osso{height:200px}
+ .rapidas dd{font-size:16px}
+ .acoes .btn.forte{flex:1 1 100%}.acoes .btn{flex:1}
+}
+@media(prefers-reduced-motion:reduce){.osso{animation:none}.tema img{transition:none}}
 </style>
 </head>
 <body class="home">
-<header class="band"><div class="wrap" style="width:100%">
-  <h1>O que você quer encontrar no GitHub?</h1>
+<header class="band"><div class="wrap topo">
+  <a class="marca" href="#" aria-label="Buscador de projetos, início"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M21 21l8 8" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="13" cy="13" r="10.5" fill="#ffc933" stroke="currentColor" stroke-width="3"/></svg><span>Buscador de projetos</span></a>
+  <div class="intro">
+    <h1>Ache no GitHub um projeto pronto para usar</h1>
+    <p>Escreva em português o que você precisa e leia o que cada projeto faz, sem entender de código.</p>
+  </div>
   <form id="form" role="search">
-    <input id="q" type="search" aria-label="O que você procura" placeholder="Ex.: app para logística" autocomplete="off" maxlength="120">
+    <input id="q" type="search" aria-label="O que você procura" placeholder="Ex.: app para logística" autocomplete="off" enterkeyhint="search" maxlength="120">
     <button id="ir">Buscar</button>
   </form>
   <div class="chips" id="chips"></div>
 </div></header>
 
 <main class="band"><div class="wrap">
-  <div class="passos" id="passos">
-    <div><h2>Escreva do seu jeito</h2><p>Pode ser em português. A busca também roda em inglês, porque é a língua da maioria dos projetos.</p></div>
-    <div><h2>Veja o que cada um faz</h2><p>Todo resultado aparece com um resumo traduzido, a tecnologia e a data da última atualização.</p></div>
-    <div><h2>Abra a explicação</h2><p>Funções, tecnologias, se pode usar em um negócio e como baixar o código.</p></div>
-  </div>
+  <section class="temas" id="temas"><h2>Comece por um tema</h2><div class="grade" id="grade"></div></section>
   <div id="saida" hidden>
     <div class="barra">
-      <div><h2 id="titulo" tabindex="-1"></h2><p id="sub"></p></div>
+      <h2 id="titulo" tabindex="-1"></h2><p id="sub"></p>
       <div class="filtros" id="filtros">
-        <label for="ordem">Ordenar<select id="ordem"><option value="rel">Mais relevantes</option><option value="est">Mais estrelas</option><option value="rec">Atualizados há menos tempo</option></select></label>
-        <label for="ling">Linguagem<select id="ling"><option value="">Todas</option></select></label>
-        <label for="lic">Uso<select id="lic"><option value="">Qualquer licença</option><option value="livre">Permite uso comercial</option></select></label>
+        <select id="ordem" aria-label="Ordenar por"><option value="rel">Mais relevantes</option><option value="est">Mais estrelas</option><option value="rec">Atualizados recentemente</option></select>
+        <select id="ling" aria-label="Linguagem"><option value="">Todas as linguagens</option></select>
+        <label class="liga" for="lic"><input type="checkbox" id="lic">Permite uso comercial</label>
       </div>
     </div>
-    <div id="estado" role="status"></div>
-    <ul class="lista" id="lista"></ul>
-    <button class="btn mais" id="mais" hidden>Mostrar mais</button>
+    <div class="duas" id="duas">
+      <div>
+        <div id="estado" role="status"></div>
+        <ul class="lista" id="lista"></ul>
+        <button class="btn mais" id="mais" hidden>Mostrar mais</button>
+      </div>
+      <dialog id="det" aria-labelledby="dnome">
+        <div class="dtopo"><img id="dav" alt="" width="48" height="48"><div><h2 id="dnome"></h2><p id="ddono"></p></div><button id="fechar" aria-label="Fechar"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
+        <div class="corpo" id="dcorpo"></div>
+      </dialog>
+    </div>
   </div>
 </div></main>
-<footer class="band"><div class="wrap">Os dados vêm do GitHub na hora da busca. O que você digita e os textos dos projetos passam pelo Google Tradutor, então pode haver erro de tradução.</div></footer>
-
-<dialog id="det" aria-labelledby="dnome"><div class="topo"><button id="fechar">Fechar</button><h2 id="dnome"></h2><p id="ddesc"></p></div><div class="corpo" id="dcorpo"></div></dialog>
+<footer class="band"><div class="wrap">Os dados e as imagens vêm do GitHub e dos sites dos projetos na hora da busca. O que você digita e os textos dos projetos passam pelo Google Tradutor, então pode haver erro de tradução.</div></footer>
 
 <script>
 {
@@ -147,7 +221,16 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const semAcento=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const fmt=n=>n>=1000?(n/1000).toLocaleString('pt-BR',{maximumFractionDigits:n<1e5?1:0})+' mil':String(n);
 const urlOk=u=>/^https?:\/\//i.test(u||'')?u:'';
-const EXEMPLOS=['app para logística','controle de estoque','bot de WhatsApp','sistema para restaurante','gestão financeira pessoal'];
+const EXEMPLOS=['leitor de código de barras','editor de fotos','assinatura digital','controle de ponto'];
+const TEMAS=[
+ ['Logística e entregas','app para logística','logistica','Fleetbase','#8fc7f2'],
+ ['Controle de estoque','controle de estoque','estoque','Grocy','#ffc933'],
+ ['Restaurante e delivery','sistema para restaurante','restaurante','TastyIgniter','#ff9d73'],
+ ['Atendimento no WhatsApp','atendimento whatsapp','whatsapp','Whaticket','#8bd9a5'],
+ ['Finanças pessoais','gestão financeira pessoal','financas','Actual','#c3b4f5'],
+ ['Agenda e horários','agendamento online','agenda','Easy!Appointments','#74d3c4'],
+ ['Cursos online','plataforma de cursos online','cursos','Frappe Learning','#ffb0c4'],
+ ['Gestão de empresa','sistema ERP','empresa','ERPNext','#e3cf9b']];
 const POR_VEZ=20;
 
 /* ---------- Tradução ---------- */
@@ -194,45 +277,48 @@ async function github(url){
   if(!r.ok)throw Error('github '+r.status);
   return r.json();
 }
-let S={},vez=0,relogio;
+let S={itens:[]},vez=0,relogio;
 const cacheBusca=new Map();
-
 async function buscar(q){
-  q=q.trim().replace(/\s+/g,' ');if(!q)return $('q').focus();
   const eu=++vez;clearInterval(relogio);
   $('q').value=q;document.title=q+' · Buscador de projetos';
-  document.body.className='buscou';$('passos').hidden=true;$('saida').hidden=false;
+  document.body.className='buscou';$('temas').hidden=true;$('saida').hidden=false;
+  S={q,itens:[]};sel=null;if($('det').open)$('det').close();
+  $('duas').className='duas';
   $('titulo').textContent='Buscando “'+q+'”';$('sub').textContent='';$('filtros').hidden=true;
-  $('estado').innerHTML='<div class="espera"></div>';$('lista').innerHTML='';$('lista').hidden=true;$('mais').hidden=true;
+  $('estado').innerHTML='<div class="fila"><div class="osso"></div><div><div class="osso linha" style="width:45%"></div><div class="osso linha"></div><div class="osso linha" style="width:80%"></div></div></div>'.repeat(5);
+  $('lista').innerHTML='';$('lista').hidden=true;$('mais').hidden=true;
   try{
     let res=cacheBusca.get(q.toLowerCase());
     if(!res){res=await coletar(q);cacheBusca.set(q.toLowerCase(),res)}
-    if(eu!==vez)return;
+    if(eu!==vez)return false;
     S=res;S.q=q;S.mostrar=POR_VEZ;
-    $('ordem').value='rel';$('lic').value='';
+    $('ordem').value='rel';$('lic').checked=false;
     $('ling').innerHTML='';linguagens();
-    $('estado').innerHTML='';
     desenhar();$('titulo').focus({preventScroll:true});
     if(S.itens.length)lembrar(q);
+    return true;
   }catch(e){
-    if(eu!==vez)return;
+    if(eu!==vez)return false;
     $('titulo').textContent='A busca não terminou';
     if(e instanceof Limite)esperar(q,e.seg);
     else aviso(e.message==='rede'?'Sem resposta do GitHub':'O GitHub devolveu um erro',e.message==='rede'?'Confira sua internet e tente de novo.':'Tente de novo ou mude as palavras da busca.',q);
+    return false;
   }
 }
 function linguagens(){
   const antes=$('ling').value,c={};for(const r of S.itens)if(r.language)c[r.language]=(c[r.language]||0)+1;
-  $('ling').innerHTML='<option value="">Todas</option>'+Object.entries(c).sort((a,b)=>b[1]-a[1]).map(([l,n])=>`<option value="${esc(l)}">${esc(l)} (${n})</option>`).join('');
+  $('ling').innerHTML='<option value="">Todas as linguagens</option>'+Object.entries(c).sort((a,b)=>b[1]-a[1]).map(([l,n])=>`<option value="${esc(l)}">${esc(l)} (${n})</option>`).join('');
   $('ling').value=antes;
 }
 function aviso(t,p,q){
   $('estado').innerHTML=`<div class="aviso"><b>${esc(t)}</b><span id="avp">${esc(p)}</span><br>${q?'<button class="btn" id="denovo">Tentar de novo</button>':''}</div>`;
-  if(q)$('denovo').onclick=()=>buscar(q);
+  if(q)$('denovo').onclick=()=>refazer();
 }
+const refazer=()=>{qAtual='';rota()};
 function esperar(q,s){
   aviso('Muitas buscas em pouco tempo','',q);
-  const passo=()=>{if(s<=0){clearInterval(relogio);return buscar(q)}const p=$('avp');if(p)p.textContent=`O GitHub limita as buscas por minuto. Esta será refeita sozinha em ${s--} s.`};
+  const passo=()=>{if(s<=0){clearInterval(relogio);return refazer()}const p=$('avp');if(p)p.textContent=`O GitHub limita as buscas por minuto. Esta será refeita sozinha em ${s--} s.`};
   passo();relogio=setInterval(passo,1000);
 }
 async function coletar(q){
@@ -273,11 +359,13 @@ async function pagina(res){
   res.itens.push(...[...novos].sort((a,b)=>b.nota-a.nota));
 }
 
+
 /* ---------- Lista ---------- */
 const LIVRES=new Set(['MIT','Apache-2.0','BSD-2-Clause','BSD-3-Clause','ISC','Unlicense','CC0-1.0','0BSD','BSL-1.0','Zlib','MIT-0','GPL-2.0','GPL-3.0','LGPL-2.1','LGPL-3.0','AGPL-3.0','MPL-2.0','EPL-2.0','EPL-1.0','WTFPL','Artistic-2.0','EUPL-1.2']);
 const spdx=r=>r.license?.spdx_id||'';
+
 function filtrados(){
-  const l=$('ling').value,li=$('lic').value,o=$('ordem').value;
+  const l=$('ling').value,li=$('lic').checked,o=$('ordem').value;
   const f=S.itens.filter(r=>(!l||r.language===l)&&(!li||LIVRES.has(spdx(r))));
   if(o==='est')f.sort((a,b)=>b.stargazers_count-a.stargazers_count);
   if(o==='rec')f.sort((a,b)=>b.pushed_at<a.pushed_at?-1:1);
@@ -289,25 +377,29 @@ function quando(d){
   const m=Math.floor(dias/30.4);if(m<12)return m<2?'há 1 mês':`há ${m} meses`;
   const a=Math.floor(dias/365.25)||1;return a<2?'há 1 ano':`há ${a} anos`;
 }
-function licCurta(r){const s=spdx(r);return !s?'sem licença':LIVRES.has(s)?'licença '+s:s==='NOASSERTION'?'licença própria':'licença '+s}
+
+const ESTRELA='<svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z" fill="#ffc933" stroke="#8a6500" stroke-width="1"/></svg>';
+const avatar=(r,t)=>{const u=urlOk(r.owner?.avatar_url);return u?u+(u.includes('?')?'&':'?')+'s='+t:''};
+const elo=(q,p)=>'#'+encodeURIComponent(q)+(p?'&p='+encodeURIComponent(p):'');
 function desenhar(){
   const f=filtrados(),v=f.slice(0,S.mostrar);
   $('filtros').hidden=!S.itens.length;
   $('titulo').textContent=S.itens.length?`${f.length} ${f.length===1?'projeto':'projetos'} para “${S.q}”`:`Nada encontrado para “${S.q}”`;
-  $('sub').textContent='Busca feita por: '+S.consultas.map(c=>c.s).join(' · ')+(S.parcial?'. Parte da busca falhou, então podem faltar projetos.':'');
+  $('sub').textContent='O GitHub foi consultado por: '+S.consultas.map(c=>c.s).join(', ')+(S.parcial?'. Parte da busca falhou, então podem faltar projetos.':'');
+  $('duas').className='duas'+(S.itens.length?' com':'');
   $('lista').hidden=!v.length;
-  $('lista').innerHTML=v.map(r=>`<li><div class="stars"><b>${fmt(r.stargazers_count)}</b><span>${r.stargazers_count===1?'estrela':'estrelas'}</span></div><div>
-    <h3><button data-id="${+r.id}">${esc(r.name)}</button></h3><div class="dono">de ${esc(r.owner?.login)}</div>
+  $('lista').innerHTML=v.map(r=>`<li data-id="${+r.id}"${sel===r?' class="sel"':''}><div class="capa">${r.capa?foto(r.capa):`<img class="av" src="${esc(avatar(r,104))}" alt="" loading="lazy">`}</div><div>
+    <h3><a href="${esc(elo(S.q,r.full_name))}"${sel===r?' aria-current="true"':''}>${esc(r.name).replace(/_/g,'_<wbr>')}</a> <small>de ${esc(r.owner?.login)}</small></h3>
     <p class="resumo" id="r${+r.id}">${esc(r.resumo||r.description||'Lendo a documentação…')}</p>
-    <p class="fatos">${[r.language,'atualizado '+quando(r.pushed_at),licCurta(r),r.archived?'arquivado pelo autor':''].filter(Boolean).map(esc).join(' · ')}</p>
-    <div class="acoes"><button class="btn forte" data-id="${+r.id}" aria-label="Ver explicação de ${esc(r.name)}">Ver explicação</button><a class="btn" href="${esc(urlOk(r.html_url))}" target="_blank" rel="noopener noreferrer">Abrir no GitHub</a></div></div></li>`).join('');
-  if(S.itens.length&&!f.length)$('estado').innerHTML='<div class="aviso"><b>Nenhum projeto com esses filtros</b>Troque a linguagem ou o tipo de uso para ver os outros resultados.</div>';
+    <div class="fatos"><span class="est" role="img" aria-label="${fmt(r.stargazers_count)} estrelas">${ESTRELA}${fmt(r.stargazers_count)}</span>${r.language?`<span>${esc(r.language)}</span>`:''}<span>${r.archived?'arquivado':'atualizado '+esc(quando(r.pushed_at))}</span>${LIVRES.has(spdx(r))?'<span class="sim">permite uso comercial</span>':''}</div></div></li>`).join('');
+  if(S.itens.length&&!f.length)$('estado').innerHTML='<div class="aviso"><b>Nenhum projeto com esses filtros</b>Troque a linguagem ou desmarque o uso comercial para ver os outros.</div>';
   else if(!S.itens.length)$('estado').innerHTML='<div class="aviso"><b>Tente com menos palavras</b>Use só o assunto principal, como “logística” ou “estoque”.</div>';
   else $('estado').innerHTML='';
   const sobra=f.length-v.length;
   $('mais').disabled=false;$('mais').hidden=!sobra&&!S.consultas.some(resta);
   $('mais').textContent=sobra?`Mostrar mais (${sobra})`:'Buscar mais no GitHub';
   resumir(v);
+  olho.disconnect();for(const li of $('lista').children)if(!li.querySelector('.foto'))olho.observe(li);
 }
 async function resumir(rs){
   const falta=rs.filter(r=>!r.resumo);if(!falta.length)return;
@@ -322,6 +414,7 @@ async function resumir(rs){
   }));
   await Promise.all([tarefa1,tarefa2]);
 }
+
 
 /* ---------- README ---------- */
 const readmes=new Map();
@@ -377,6 +470,34 @@ function ler(md){
   return{intro,func,cmd:cmd.split('\n').slice(0,14).join('\n').slice(0,900)};
 }
 
+
+/* ---------- Imagens do projeto ---------- */
+// Só aceita imagens hospedadas no GitHub ou no site do próprio projeto.
+function imagens(r,md){
+  const casa=(()=>{try{return new URL(r.homepage).hostname.replace(/^www\./,'')}catch{return ''}})(),out=[];
+  for(const m of md.replace(/<!--[\s\S]*?-->/g,'').matchAll(/!\[[^\]]*\]\(\s*<?([^)\s>]+)|<img[^>]*?\ssrc=["']([^"']+)/gi)){
+    let u=(m[1]||m[2]).replace(/&amp;/g,'&').replace(/#.*$/,'');
+    if(/badge|shield|(?<!cata|dia)logo|icon|sponsor|avatar|contrib|star-history|kofi|coffee|donat|license|\.svg/i.test(u))continue;
+    if(!/^https?:/i.test(u)){if(/^(data|\/\/)/i.test(u))continue;u=`https://raw.githubusercontent.com/${r.full_name}/HEAD/${u.replace(/^(\.?\/)+/,'')}`}
+    u=u.replace(/^https?:\/\/github\.com\/([^/]+\/[^/]+)\/(?:blob|raw)\//i,'https://raw.githubusercontent.com/$1/');
+    let h;try{h=new URL(u).hostname}catch{continue}
+    if(!(/(^|\.)githubusercontent\.com$/.test(h)||h==='github.com'||(casa&&casa!=='github.com'&&(h===casa||h.endsWith('.'+casa)))))continue;
+    u=u.replace(/^http:/,'https:');
+    if(!out.includes(u))out.push(u);
+    if(out.length>=8)break;
+  }
+  return out;
+}
+const serve=i=>i.naturalWidth>=320&&i.naturalHeight>=170&&i.naturalWidth/i.naturalHeight<3.4;
+const foto=u=>`<img class="foto" src="${esc(u)}" alt="" referrerpolicy="no-referrer">`;
+function testa(u){return new Promise(ok=>{const i=new Image(),t=setTimeout(()=>{i.src='';ok(false)},12000);i.referrerPolicy='no-referrer';i.onload=()=>{clearTimeout(t);ok(serve(i))};i.onerror=()=>{clearTimeout(t);ok(false)};i.src=u})}
+async function acharCapa(r){
+  if(r.capa===undefined){r.capa='';for(const u of imagens(r,await readme(r)).filter(u=>!/\.gif/i.test(u)).slice(0,3))if(await testa(u)){r.capa=u;break}}
+  const c=r.capa&&$('lista').querySelector(`li[data-id="${+r.id}"] .capa`);
+  if(c&&!c.querySelector('.foto'))c.innerHTML=foto(r.capa);
+}
+const olho=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){olho.unobserve(e.target);const r=S.itens.find(x=>x.id===+e.target.dataset.id);if(r)acharCapa(r)}},{rootMargin:'150px'});
+
 /* ---------- Explicação ---------- */
 const LING={Kotlin:'linguagem muito usada em apps Android',Java:'linguagem comum em sistemas de empresas e apps Android',Swift:'linguagem dos apps para iPhone e Mac',Dart:'linguagem do Flutter, usada em apps para Android e iPhone',JavaScript:'linguagem da web, usada em sites e servidores',TypeScript:'versão do JavaScript com checagem de tipos, usada em sites e servidores',Python:'linguagem comum em automação, dados, IA e servidores',PHP:'linguagem comum em sites e sistemas web',Ruby:'linguagem usada em sistemas web','C#':'linguagem da Microsoft, usada em sistemas, sites e jogos',Go:'linguagem usada em servidores e infraestrutura',Rust:'linguagem de alto desempenho','C++':'linguagem de alto desempenho',C:'linguagem de baixo nível',HTML:'páginas web',CSS:'visual de páginas web',Vue:'telas de sistemas web',Svelte:'telas de sistemas web','Jupyter Notebook':'cadernos de análise de dados em Python',Shell:'scripts de terminal',R:'linguagem de estatística','Visual Basic .NET':'linguagem de programas para Windows','Objective-C':'linguagem de apps para iPhone e Mac'};
 function licenca(r){
@@ -394,45 +515,92 @@ function situacao(r){
   if(r.archived)return'O autor arquivou o projeto, então ele não recebe mais mudanças. '+q;
   return q+(d<90?' O projeto parece ativo.':d<400?' O ritmo parece lento.':' Pode estar abandonado.');
 }
-let vezDet=0,focoAntes;
+
+const usoCurto=r=>{const s=spdx(r);return !s?'Só com autorização':/^(A?GPL|LGPL|MPL|EPL|EUPL)/.test(s)?'Sim, com condições':LIVRES.has(s)?'Sim':'Leia a licença'};
+const vidaCurta=r=>{const d=(Date.now()-new Date(r.pushed_at))/864e5;return r.archived?'Arquivado':d<90?'Sim, ativo':d<400?'Ritmo lento':'Parece parado'};
+let vezDet=0,sel=null;
+const largo=matchMedia('(min-width:1080px)');
 async function abrir(r){
-  const eu=++vezDet;focoAntes=document.activeElement;
+  const eu=++vezDet,det=$('det');sel=r;
+  for(const li of $('lista').children){const s=+li.dataset.id===r.id;li.classList.toggle('sel',s);const a=li.querySelector('a');if(s)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')}
   const zip=`https://github.com/${r.full_name}/archive/refs/heads/${encodeURIComponent(r.default_branch||'main').replace(/%2F/g,'/')}.zip`,site=urlOk(r.homepage);
-  $('dnome').textContent=r.name;$('ddesc').textContent=r.resumo||r.description||'';
+  $('dnome').textContent=r.name;$('ddono').textContent=`de ${r.owner?.login||''}, ${r.stargazers_count.toLocaleString('pt-BR')} ${r.stargazers_count===1?'estrela':'estrelas'}`;$('dav').src=avatar(r,96);
   const temas=(r.topics||[]).slice(0,12);
-  $('dcorpo').innerHTML=`<div class="acoes"><a class="btn forte" href="${esc(urlOk(r.html_url))}" target="_blank" rel="noopener noreferrer">Abrir no GitHub</a>${site?`<a class="btn" href="${esc(site)}" target="_blank" rel="noopener noreferrer">Site do projeto</a>`:''}<a class="btn" href="${esc(zip)}" rel="noopener noreferrer">Baixar código (ZIP)</a></div>
-  <div id="dtexto"><section><h3>O que é</h3><p>Lendo a documentação do projeto…</p><div class="espera"></div></section></div>
-  <section><h3>Com o que foi feito</h3><p>${r.language?`Principalmente ${esc(r.language)}${Object.hasOwn(LING,r.language)?', '+LING[r.language]:''}.`:'O GitHub não identificou a linguagem principal.'}</p>${temas.length?`<p class="nota">Temas marcados pelo autor: ${temas.map(esc).join(', ')}.</p>`:''}</section>
+  $('dcorpo').innerHTML=`<p class="lema" id="ddesc">${esc(r.resumo||r.description||'')}</p>
+  <div class="acoes"><a class="btn forte" href="${esc(urlOk(r.html_url))}" target="_blank" rel="noopener noreferrer">Abrir no GitHub</a>${site?`<a class="btn" href="${esc(site)}" target="_blank" rel="noopener noreferrer">Site do projeto</a>`:''}<a class="btn" href="${esc(zip)}" rel="noopener noreferrer">Baixar código</a></div>
+  <div class="galeria" id="dfotos" tabindex="0" role="group" aria-label="Imagens do projeto"><div class="osso"></div></div>
+  <dl class="rapidas"><div><dt>Uso comercial</dt><dd>${esc(usoCurto(r))}</dd></div><div><dt>Ainda é mantido?</dt><dd>${esc(vidaCurta(r))}</dd></div><div><dt>Feito em</dt><dd>${esc(r.language||'Não informado')}</dd></div></dl>
+  <div id="dtexto"><section><h3>O que é</h3><div class="osso linha espera"></div><div class="osso linha"></div><div class="osso linha" style="width:70%"></div></section></div>
+  <div id="dcmd"></div>
   <section><h3>Posso usar no meu negócio?</h3><p>${esc(licenca(r))}</p></section>
-  <section><h3>Ainda é mantido?</h3><p>${esc(situacao(r))}</p><p class="nota">${r.stargazers_count.toLocaleString('pt-BR')} estrelas, ${r.forks_count.toLocaleString('pt-BR')} cópias (forks) e ${r.open_issues_count.toLocaleString('pt-BR')} pendências abertas. Criado em ${new Date(r.created_at).getFullYear()}.</p></section>
-  <div id="dcmd"></div>`;
-  if(!$('det').open)$('det').showModal();$('det').scrollTop=0;document.documentElement.style.overflow='hidden';
-  const l=ler(await readme(r));
-  const base=[r.description||'',...l.intro,...l.func],t=await traduzir(base);
+  <section><h3>Manutenção e tecnologia</h3><p>${esc(situacao(r))}</p><p>${r.language?`Feito principalmente em ${esc(r.language)}${Object.hasOwn(LING,r.language)?', '+LING[r.language]:''}.`:'O GitHub não identificou a linguagem principal.'}</p><p class="nota">${r.forks_count.toLocaleString('pt-BR')} cópias (forks) e ${r.open_issues_count.toLocaleString('pt-BR')} pendências abertas. Criado em ${new Date(r.created_at).getFullYear()}.${temas.length?` Temas marcados pelo autor: ${temas.map(esc).join(', ')}.`:''}</p></section>`;
+  // No computador fica ao lado da lista; em telas menores abre por cima.
+  if(largo.matches){if(!det.open)det.setAttribute('open','');det.setAttribute('role','region')}
+  else if(!det.open){det.removeAttribute('role');det.showModal();document.documentElement.style.overflow='hidden'}
+  det.scrollTop=0;
+  const md=await readme(r);if(eu!==vezDet)return;
+  galeria(r,md);
+  const l=ler(md),base=[r.description||'',...l.intro,...l.func],t=await traduzir(base);
   if(eu!==vezDet)return;
   const falhou=base.some((b,i)=>b&&t[i]===null),pt=base.map((b,i)=>t[i]??b);
   $('ddesc').textContent=pt[0]||r.resumo||'';
-  const intro=pt.slice(1,1+l.intro.length),func=pt.slice(1+l.intro.length);
-  const paras=intro.length?intro:pt[0]?[pt[0]]:[];
-  $('dtexto').innerHTML=`<section><h3>O que é</h3>${paras.length?paras.map(p=>`<p>${esc(p)}</p>`).join(''):'<p>O autor não escreveu uma descrição nem uma documentação que dê para resumir. Só olhando o código no GitHub para saber o que ele faz.</p>'}${paras.length&&!l.intro.length?'<p class="nota">A documentação não traz uma explicação maior que esta.</p>':''}${falhou?'<p class="nota">O tradutor não respondeu, então parte do texto está no idioma original.</p>':''}</section>${func.length?`<section><h3>O que ele faz</h3><ul>${func.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></section>`:''}`;
+  const intro=pt.slice(1,1+l.intro.length).filter(p=>p.trim()!==pt[0].trim()),func=pt.slice(1+l.intro.length);
+  const nada=!intro.length&&!func.length;
+  $('dtexto').innerHTML=(intro.length||nada||falhou?`<section><h3>O que é</h3>${intro.map(p=>`<p>${esc(p)}</p>`).join('')}${nada?`<p>${pt[0]?'O autor não escreveu mais do que o resumo acima.':'O autor não escreveu uma descrição nem uma documentação que dê para resumir. Só olhando o código no GitHub para saber o que ele faz.'}</p>`:''}${falhou?'<p class="nota">O tradutor não respondeu, então parte do texto está no idioma original.</p>':''}</section>`:'')+(func.length?`<section><h3>O que ele faz</h3><ul>${func.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></section>`:'');
   $('dcmd').innerHTML=l.cmd?`<section><h3>Como começar</h3><p>Primeiros comandos indicados pelo autor. Confira a página do projeto antes de rodar no seu computador.</p><pre tabindex="0">${esc(l.cmd)}</pre></section>`:'';
 }
+function galeria(r,md){
+  const g=$('dfotos'),us=imagens(r,md);
+  if(!us.length){g.hidden=true;return}
+  g.innerHTML='<div class="osso"></div>'+us.map(u=>`<a class="carrega" href="${esc(u)}" target="_blank" rel="noopener noreferrer"><img src="${esc(u)}" alt="Imagem do projeto ${esc(r.name)}, abrir em tamanho real" referrerpolicy="no-referrer"></a>`).join('');
+  let falta=us.length;
+  for(const a of g.querySelectorAll('a')){
+    const i=a.firstChild,fim=ok=>{
+      if(ok){g.querySelector('.osso')?.remove();a.className=''}else a.remove();
+      falta--;const vis=g.querySelectorAll('a:not(.carrega)');
+      if(!falta){if(!vis.length)g.hidden=true;else if(vis.length===1)vis[0].className='so'}
+    };
+    i.onload=()=>fim(serve(i));i.onerror=()=>fim(false);
+  }
+}
 
-/* ---------- Ligações ---------- */
+/* ---------- Endereço e ligações ---------- */
 function lembrar(q){try{const l=[q,...recentes().filter(x=>x.toLowerCase()!==q.toLowerCase())].slice(0,5);localStorage.setItem('buscas',JSON.stringify(l))}catch{}}
 function recentes(){try{const l=JSON.parse(localStorage.getItem('buscas')||'[]');return Array.isArray(l)?l.filter(x=>typeof x==='string'):[]}catch{return[]}}
-function chips(){const l=[...new Set([...recentes(),...EXEMPLOS])].slice(0,6);$('chips').innerHTML=l.map(x=>`<button type="button">${esc(x)}</button>`).join('')}
-const ir=q=>{q=q.trim();if(!q)return $('q').focus();const h='#'+encodeURIComponent(q);if(location.hash===h)buscar(q);else location.hash=h};
-function rota(){
-  let q='';try{q=decodeURIComponent(location.hash.slice(1))}catch{}
-  if($('det').open)$('det').close();
-  if(q)return buscar(q);
-  vez++;clearInterval(relogio);document.body.className='home';document.title='Buscador de projetos';$('passos').hidden=false;$('saida').hidden=true;$('q').value='';chips();$('q').focus({preventScroll:true});
+
+function chips(){const rec=recentes(),l=rec.length?rec:EXEMPLOS;$('chips').innerHTML=`<span>${rec.length?'Suas últimas buscas:':'Outras ideias:'}</span>`+l.map(x=>`<button type="button">${esc(x)}</button>`).join('')}
+let qAtual='',veioDaLista=false;
+const ir=q=>{q=q.trim().replace(/\s+/g,' ');if(!q)return $('q').focus();const h=elo(q);if(location.hash===h)refazer();else location.hash=h};
+const ler_endereco=()=>{const [a,...b]=location.hash.slice(1).split('&'),d=x=>{try{return decodeURIComponent(x)}catch{return ''}};return{q:d(a).trim(),p:d((b.find(x=>x.startsWith('p='))||'').slice(2))}};
+async function rota(){
+  const {q,p}=ler_endereco();
+  if(!q){
+    vez++;vezDet++;qAtual='';sel=null;clearInterval(relogio);if($('det').open)$('det').close();
+    document.body.className='home';document.title='Buscador de projetos';$('temas').hidden=false;$('saida').hidden=true;$('q').value='';chips();
+    if(largo.matches)$('q').focus({preventScroll:true});return;
+  }
+  if(q!==qAtual){
+    qAtual=q;scrollTo(0,0);
+    if(!await buscar(q)){return}
+    if(ler_endereco().q!==q)return;
+  }
+  const alvo=ler_endereco().p;
+  let r=alvo&&S.itens.find(x=>x.full_name===alvo);
+  if(alvo&&!r&&/^[\w.-]+\/[\w.-]+$/.test(alvo)){try{r=await github('/repos/'+alvo)}catch{}if(ler_endereco().p!==alvo)return}
+  if(r){if(r!==sel||!$('det').open)abrir(r)}
+  else if(largo.matches&&S.itens.length){const f=filtrados();if(f[0]&&f[0]!==sel)abrir(f[0])}
+  else if($('det').open)$('det').close();
 }
-$('form').onsubmit=e=>{e.preventDefault();ir($('q').value)};
+function fechar(){
+  if(!$('det').matches(':modal'))return;
+  if(veioDaLista){veioDaLista=false;history.back()}
+  else{history.replaceState(null,'',elo(S.q));$('det').close()}
+}
+$('grade').innerHTML=TEMAS.map(([t,q,i,n,c])=>`<a class="tema" href="${esc(elo(q))}" style="--c:${c}"><strong>${esc(t)}</strong><span>Tela do ${esc(n)}</span><img src="img/${i}.webp" alt="" width="640" height="440"></a>`).join('');
+$('form').onsubmit=e=>{e.preventDefault();$('q').blur();ir($('q').value)};
 $('chips').onclick=e=>{const b=e.target.closest('button');if(b)ir(b.textContent)};
-$('lista').onclick=e=>{const b=e.target.closest('button[data-id]');if(b){const r=S.itens.find(x=>x.id===+b.dataset.id);if(r)abrir(r)}};
-for(const id of['ordem','ling','lic'])$(id).onchange=()=>{S.mostrar=POR_VEZ;desenhar()};
+$('lista').onclick=e=>{const a=e.target.closest('a');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;if(a.hash===location.hash)rota();else veioDaLista=true};
+for(const id of['ordem','ling','lic'])$(id).onchange=()=>{S.mostrar=POR_VEZ;desenhar();const f=filtrados();if(largo.matches&&f.length&&!f.includes(sel))abrir(f[0])};
 $('mais').onclick=async()=>{
   const n=$('lista').children.length,b=$('mais'),eu=vez;
   if(filtrados().length<=n){
@@ -441,11 +609,14 @@ $('mais').onclick=async()=>{
     if(eu!==vez)return;
     linguagens();
   }
-  S.mostrar=n+POR_VEZ;desenhar();$('lista').children[n]?.querySelector('button')?.focus({preventScroll:true});
+  S.mostrar=n+POR_VEZ;desenhar();$('lista').children[n]?.querySelector('a')?.focus({preventScroll:true});
 };
-$('fechar').onclick=()=>$('det').close();
-$('det').onclick=e=>{if(e.target===$('det'))$('det').close()};
-$('det').onclose=()=>{if($('det').open)return;vezDet++;document.documentElement.style.overflow='';focoAntes?.focus?.({preventScroll:true})};
+$('fechar').onclick=fechar;
+$('det').oncancel=e=>{e.preventDefault();fechar()};
+$('det').onclick=e=>{if(e.target===$('det'))fechar()};
+$('det').onclose=()=>{if($('det').open)return;document.documentElement.style.overflow='';if(!largo.matches){vezDet++;const id=sel?.id;sel=null;const li=$('lista').querySelector(`li[data-id="${+id}"]`);if(li){li.classList.remove('sel');li.querySelector('a').focus({preventScroll:true})}}};
+// Ao cruzar a largura (girar o tablet, redimensionar), reabre no formato certo.
+largo.onchange=()=>{const r=sel;if($('det').open)$('det').close();document.documentElement.style.overflow='';if(S.itens.length&&(largo.matches||ler_endereco().p)){const alvo=r||filtrados()[0];if(alvo)setTimeout(()=>abrir(alvo))}};
 addEventListener('hashchange',rota);
 rota();
 }

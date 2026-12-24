@@ -4,4 +4,6 @@ Escreva o que procura em português, como "app para logística", e veja os proje
 
 Site: https://wellintontews.github.io/buscador-github/
 
-É um único arquivo, `index.html`, que também funciona aberto direto no navegador. Usa a API pública do GitHub, com limite de buscas por minuto, e tradução automática.
+A página é o arquivo `index.html`, e a pasta `img` tem as imagens dos temas do início. Usa a API pública do GitHub, com limite de buscas por minuto, e tradução automática.
+
+As imagens dos temas são telas dos projetos Fleetbase, Grocy, TastyIgniter, Whaticket, Actual, Easy!Appointments, Frappe Learning e ERPNext, e pertencem aos seus autores.
