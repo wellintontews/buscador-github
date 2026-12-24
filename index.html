@@ -32,17 +32,17 @@ svg{flex:none}
 
 /* Topo e busca */
 .marca{display:inline-flex;align-items:center;gap:10px;font-size:20px;text-decoration:none;min-height:44px}
-form{display:flex;align-items:center;background:var(--bg);border:2px solid var(--ink);border-radius:var(--r);padding:5px}
-form:focus-within{box-shadow:0 0 0 4px var(--sol)}
-form input{flex:1;height:52px;padding:0 14px;border:0;background:none;font-size:19px;outline:0}
-form input::placeholder{color:var(--mute);opacity:1}
-form input::-webkit-search-cancel-button{cursor:pointer}
-form button{height:52px;padding:0 26px;border:0;border-radius:9px;background:var(--sol);color:var(--tinta);font-weight:700}
-form button:hover{background:#ffd860}
-form button:active{background:#f0b91c}
+#form{display:flex;align-items:center;background:var(--bg);border:2px solid var(--ink);border-radius:var(--r);padding:5px}
+#form:focus-within{box-shadow:0 0 0 4px var(--sol)}
+#form input{flex:1;height:52px;padding:0 14px;border:0;background:none;font-size:19px;outline:0}
+#form input::placeholder{color:var(--mute);opacity:1}
+#form input::-webkit-search-cancel-button{cursor:pointer}
+#form button{height:52px;padding:0 26px;border:0;border-radius:9px;background:var(--sol);color:var(--tinta);font-weight:700}
+#form button:hover{background:#ffd860}
+#form button:active{background:#f0b91c}
 .home header{padding-top:20px}
 .home .topo{display:block}
-.home form{max-width:760px;margin-top:24px}
+.home #form{max-width:760px;margin-top:24px}
 .intro{padding-top:clamp(20px,4vh,48px)}
 h1{font-size:clamp(34px,4.6vw,56px);line-height:1.04;letter-spacing:-.02em;max-width:24ch;text-wrap:balance}
 .intro p{margin-top:12px;font-size:18px;color:var(--mute);max-width:56ch}
@@ -50,10 +50,15 @@ h1{font-size:clamp(34px,4.6vw,56px);line-height:1.04;letter-spacing:-.02em;max-w
 .chips button{min-height:44px;padding:0;border:0;background:none;color:var(--ink);text-decoration:underline;text-decoration-color:var(--sol);text-decoration-thickness:3px;text-underline-offset:5px}
 .chips button:hover{text-decoration-color:var(--ink)}
 .buscou header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
-.buscou .topo{display:grid;grid-template-columns:auto minmax(0,760px);justify-content:start;gap:32px;align-items:center;height:var(--topo)}
+.linha1{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.nav{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:10px;font-weight:600;text-decoration:none}
+.nav:hover{background:var(--soft)}
+.nav[aria-current]{background:var(--sel)}
+.buscou .linha1{display:contents}.buscou .nav{order:3}
+.buscou .topo{display:grid;grid-template-columns:auto minmax(0,760px) auto;justify-content:start;gap:24px;align-items:center;height:var(--topo)}
 .buscou .intro,.buscou .chips{display:none}
-.buscou form{padding:3px}
-.buscou form input{height:44px;font-size:17px}.buscou form button{height:44px;padding:0 20px}
+.buscou #form{padding:3px}
+.buscou #form input{height:44px;font-size:17px}.buscou #form button{height:44px;padding:0 20px}
 
 /* Temas */
 .temas{padding-block:clamp(28px,5vh,48px) 56px}
@@ -64,6 +69,27 @@ h1{font-size:clamp(34px,4.6vw,56px);line-height:1.04;letter-spacing:-.02em;max-w
 .tema span{font-size:13px;margin-top:2px;padding-right:16px}
 .tema img{display:block;width:100%;flex:1;min-height:0;margin-top:14px;object-fit:cover;object-position:left top;border-radius:10px 0 0 0;box-shadow:0 0 0 1px rgb(32 29 24/.16);transition:translate .18s ease-out}
 .tema:hover img{translate:-5px -5px}
+
+.atalhos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:32px}
+.atalhos a{padding:18px 20px;border-radius:var(--r);background:var(--sel);text-decoration:none}
+.atalhos a:hover strong{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+.atalhos strong{display:block;font:600 21px/1.2 Gabarito,Figtree,sans-serif}
+.atalhos span{display:block;margin-top:3px;font-size:15px}
+
+/* Explorar */
+.abas{display:flex;gap:4px 22px;margin-bottom:20px;border-bottom:1px solid var(--rule);overflow-x:auto;scrollbar-width:none}
+.abas a{flex:none;display:flex;align-items:center;min-height:46px;margin-bottom:-1px;border-bottom:4px solid transparent;color:var(--mute);font-weight:600;text-decoration:none}
+.abas a:hover{color:var(--ink)}
+.abas a[aria-current]{color:var(--ink);border-color:var(--sol)}
+.abas a:focus-visible{outline-offset:-3px}
+#xfiltros select{width:174px}
+#xfiltros #xling{width:192px}
+#xpalavra{width:150px;height:44px;padding:0 12px;border:1px solid var(--mute);border-radius:10px;background:var(--bg);color:var(--ink)}
+#xpalavra::placeholder{color:var(--mute);opacity:1}
+select.usado,#xpalavra.usado{background:var(--sel);border-color:var(--ink)}
+.limpar{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;font-weight:600;text-underline-offset:4px}
+#xabrir{display:none;margin-top:14px}
+.lugar{position:absolute;left:6px;top:6px;min-width:28px;padding:2px 7px;border-radius:7px;background:var(--sol);color:var(--tinta);font:700 14px/1.45 Gabarito,Figtree,sans-serif;text-align:center;font-variant-numeric:tabular-nums}
 
 /* Resultados */
 .barra{padding-block:24px 14px}
@@ -80,13 +106,14 @@ select:hover,.liga:hover{border-color:var(--ink)}
 .lista li{position:relative;display:grid;grid-template-columns:176px minmax(0,1fr);gap:18px;padding:14px 12px;border-radius:var(--r)}
 .lista li:hover{background:var(--soft)}
 .lista li.sel{background:var(--sel)}
-.capa{display:grid;place-items:center;height:118px;border-radius:10px;background:var(--soft);overflow:hidden}
+.capa{position:relative;display:grid;place-items:center;height:118px;border-radius:10px;background:var(--soft);overflow:hidden}
 li:hover .capa,.sel .capa{background:var(--bg)}
+.img{display:grid;place-items:center;width:100%;height:100%}
 .capa .av{width:52px;height:52px;border-radius:12px}
 .capa .foto{width:100%;height:100%;object-fit:cover;object-position:top;box-shadow:inset 0 0 0 1px var(--rule)}
 .lista h3{font-size:20px;overflow-wrap:anywhere}
 .lista h3 a{text-decoration:none}
-.lista h3 a::after{content:"";position:absolute;inset:0;border-radius:var(--r)}
+.lista h3 a::after{content:"";position:absolute;inset:0;z-index:1;border-radius:var(--r)}
 .lista h3 a:focus-visible{outline:0}.lista h3 a:focus-visible::after{outline:3px solid var(--ink);outline-offset:-3px}
 .lista h3 small{font:400 14px Figtree,sans-serif;letter-spacing:0;color:var(--mute)}
 .resumo{margin-top:4px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere}
@@ -160,10 +187,17 @@ footer{border-top:1px solid var(--rule);padding-block:20px;color:var(--mute);fon
  :root{--topo:68px}
  .grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
  .tema{height:190px;padding:12px 0 0 12px}.tema strong{font-size:17px}
- .buscou .topo{grid-template-columns:auto minmax(0,1fr);gap:10px}
+ .buscou .topo{grid-template-columns:auto minmax(0,1fr) auto;gap:8px}
+ .buscou .nav{padding:0;width:44px;justify-content:center}.buscou .nav span{display:none}
+ .atalhos{grid-template-columns:minmax(0,1fr);gap:10px}
+ #xabrir:not([hidden]){display:inline-flex}
+ #xfiltros:not(.aberto){display:none}
+ .abas{gap:4px 16px;font-size:15px}
+ .filtros select,#xfiltros #xling{width:auto;padding:0 6px;font-size:15px}
+ #xpalavra{width:auto;flex-basis:100%;font-size:16px}
  .buscou .marca span{display:none}
- .buscou form button{padding:0 14px}.buscou form input{padding:0 10px;font-size:16px}
- form button{padding:0 18px}form input{font-size:17px}
+ .buscou #form button{padding:0 14px}.buscou #form input{padding:0 10px;font-size:16px}
+ #form button{padding:0 18px}#form input{font-size:17px}
  .lista li,.fila{grid-template-columns:104px minmax(0,1fr);gap:12px}
  .capa,.fila>.osso{height:104px}
  .filtros>*{flex:1 1 140px}.liga{flex-basis:100%}
@@ -176,7 +210,8 @@ footer{border-top:1px solid var(--rule);padding-block:20px;color:var(--mute);fon
 </head>
 <body class="home">
 <header class="band"><div class="wrap topo">
-  <a class="marca" href="#" aria-label="Buscador de projetos, início"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M21 21l8 8" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="13" cy="13" r="10.5" fill="#ffc933" stroke="currentColor" stroke-width="3"/></svg><span>Buscador de projetos</span></a>
+  <div class="linha1"><a class="marca" href="#" aria-label="Buscador de projetos, início"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M21 21l8 8" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="13" cy="13" r="10.5" fill="#ffc933" stroke="currentColor" stroke-width="3"/></svg><span>Buscador de projetos</span></a>
+  <a class="nav" id="nav" href="#!explorar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M16 8l-2.3 5.7L8 16l2.3-5.7z" fill="currentColor"/></svg><span>Explorar</span></a></div>
   <div class="intro">
     <h1>Ache no GitHub um projeto pronto para usar</h1>
     <p>Escreva em português o que você precisa e leia o que cada projeto faz, sem entender de código.</p>
@@ -189,15 +224,28 @@ footer{border-top:1px solid var(--rule);padding-block:20px;color:var(--mute);fon
 </div></header>
 
 <main class="band"><div class="wrap">
-  <section class="temas" id="temas"><h2>Comece por um tema</h2><div class="grade" id="grade"></div></section>
+  <section class="temas" id="temas">
+  <div class="atalhos"><a href="#!explorar"><strong>Mais estrelas do GitHub</strong><span>Os projetos favoritos de todos os tempos</span></a><a href="#!explorar&amp;ver=novos"><strong>Novos em alta</strong><span>Criados há pouco tempo e já com muitas estrelas</span></a></div>
+  <h2>Comece por um tema</h2><div class="grade" id="grade"></div></section>
   <div id="saida" hidden>
     <div class="barra">
+      <nav class="abas" id="abas" aria-label="O que explorar" hidden></nav>
       <h2 id="titulo" tabindex="-1"></h2><p id="sub"></p>
       <div class="filtros" id="filtros">
         <select id="ordem" aria-label="Ordenar por"><option value="rel">Mais relevantes</option><option value="est">Mais estrelas</option><option value="rec">Atualizados recentemente</option></select>
         <select id="ling" aria-label="Linguagem"><option value="">Todas as linguagens</option></select>
         <label class="liga" for="lic"><input type="checkbox" id="lic">Permite uso comercial</label>
       </div>
+      <button class="btn" id="xabrir" aria-expanded="false" aria-controls="xfiltros" hidden>Filtros</button>
+      <form class="filtros" id="xfiltros" hidden>
+        <input id="xpalavra" type="search" aria-label="Palavra" placeholder="Palavra" autocomplete="off" enterkeyhint="search" maxlength="60">
+        <select id="xtema" aria-label="Tema"></select>
+        <select id="xling" aria-label="Linguagem"></select>
+        <select id="xmin" aria-label="Quantidade de estrelas"></select>
+        <select id="xquando" aria-label="Período"></select>
+        <label class="liga" for="xlivre"><input type="checkbox" id="xlivre">Permite uso comercial</label>
+        <a class="limpar" id="xlimpar" href="#!explorar" hidden>Limpar filtros</a>
+      </form>
     </div>
     <div class="duas" id="duas">
       <div>
@@ -271,8 +319,9 @@ class Limite extends Error{constructor(s){super('limite');this.seg=s}}
 async function github(url){
   let r;try{r=await comTempo('https://api.github.com'+url,{headers:{Accept:'application/vnd.github+json'}},20000)}catch{throw Error('rede')}
   if(r.status===403||r.status===429){
-    const volta=+r.headers.get('x-ratelimit-reset')*1000-Date.now();
-    throw new Limite(Math.max(5,Math.ceil((volta>0?volta:60000)/1000)));
+    // "retry-after" vem no bloqueio por excesso de pedidos seguidos e vale mais que o do limite por minuto.
+    const espera=+r.headers.get('retry-after'),volta=+r.headers.get('x-ratelimit-remaining')?0:r.headers.get('x-ratelimit-reset')-Date.now()/1000;
+    throw new Limite(Math.max(5,Math.ceil(espera||(volta>0?volta+1:60))));
   }
   if(!r.ok)throw Error('github '+r.status);
   return r.json();
@@ -283,16 +332,15 @@ async function buscar(q){
   const eu=++vez;clearInterval(relogio);
   $('q').value=q;document.title=q+' · Buscador de projetos';
   document.body.className='buscou';$('temas').hidden=true;$('saida').hidden=false;
-  S={q,itens:[]};sel=null;if($('det').open)$('det').close();
+  S={q,itens:[],base:elo(q)};sel=null;modo(false);if($('det').open)$('det').close();
   $('duas').className='duas';
   $('titulo').textContent='Buscando “'+q+'”';$('sub').textContent='';$('filtros').hidden=true;
-  $('estado').innerHTML='<div class="fila"><div class="osso"></div><div><div class="osso linha" style="width:45%"></div><div class="osso linha"></div><div class="osso linha" style="width:80%"></div></div></div>'.repeat(5);
-  $('lista').innerHTML='';$('lista').hidden=true;$('mais').hidden=true;
+  esqueleto();
   try{
     let res=cacheBusca.get(q.toLowerCase());
     if(!res){res=await coletar(q);cacheBusca.set(q.toLowerCase(),res)}
     if(eu!==vez)return false;
-    S=res;S.q=q;S.mostrar=POR_VEZ;
+    S=res;S.q=q;S.base=elo(q);S.mostrar=POR_VEZ;
     $('ordem').value='rel';$('lic').checked=false;
     $('ling').innerHTML='';linguagens();
     desenhar();$('titulo').focus({preventScroll:true});
@@ -301,10 +349,17 @@ async function buscar(q){
   }catch(e){
     if(eu!==vez)return false;
     $('titulo').textContent='A busca não terminou';
-    if(e instanceof Limite)esperar(q,e.seg);
-    else aviso(e.message==='rede'?'Sem resposta do GitHub':'O GitHub devolveu um erro',e.message==='rede'?'Confira sua internet e tente de novo.':'Tente de novo ou mude as palavras da busca.',q);
+    falhou(e,q);
     return false;
   }
+}
+function esqueleto(){
+  $('estado').innerHTML='<div class="fila"><div class="osso"></div><div><div class="osso linha" style="width:45%"></div><div class="osso linha"></div><div class="osso linha" style="width:80%"></div></div></div>'.repeat(5);
+  $('lista').innerHTML='';$('lista').hidden=true;$('mais').hidden=true;
+}
+function falhou(e,q){
+  if(e instanceof Limite)esperar(q,e.seg);
+  else aviso(e.message==='rede'?'Sem resposta do GitHub':'O GitHub devolveu um erro',e.message==='rede'?'Confira sua internet e tente de novo.':'Tente de novo ou mude a busca.',q);
 }
 function linguagens(){
   const antes=$('ling').value,c={};for(const r of S.itens)if(r.language)c[r.language]=(c[r.language]||0)+1;
@@ -315,7 +370,7 @@ function aviso(t,p,q){
   $('estado').innerHTML=`<div class="aviso"><b>${esc(t)}</b><span id="avp">${esc(p)}</span><br>${q?'<button class="btn" id="denovo">Tentar de novo</button>':''}</div>`;
   if(q)$('denovo').onclick=()=>refazer();
 }
-const refazer=()=>{qAtual='';rota()};
+const refazer=()=>{atual='';rota()};
 function esperar(q,s){
   aviso('Muitas buscas em pouco tempo','',q);
   const passo=()=>{if(s<=0){clearInterval(relogio);return refazer()}const p=$('avp');if(p)p.textContent=`O GitHub limita as buscas por minuto. Esta será refeita sozinha em ${s--} s.`};
@@ -365,6 +420,7 @@ const LIVRES=new Set(['MIT','Apache-2.0','BSD-2-Clause','BSD-3-Clause','ISC','Un
 const spdx=r=>r.license?.spdx_id||'';
 
 function filtrados(){
+  if(S.x)return S.itens;
   const l=$('ling').value,li=$('lic').checked,o=$('ordem').value;
   const f=S.itens.filter(r=>(!l||r.language===l)&&(!li||LIVRES.has(spdx(r))));
   if(o==='est')f.sort((a,b)=>b.stargazers_count-a.stargazers_count);
@@ -381,25 +437,37 @@ function quando(d){
 const ESTRELA='<svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z" fill="#ffc933" stroke="#8a6500" stroke-width="1"/></svg>';
 const avatar=(r,t)=>{const u=urlOk(r.owner?.avatar_url);return u?u+(u.includes('?')?'&':'?')+'s='+t:''};
 const elo=(q,p)=>'#'+encodeURIComponent(q)+(p?'&p='+encodeURIComponent(p):'');
-function desenhar(){
-  const f=filtrados(),v=f.slice(0,S.mostrar);
-  $('filtros').hidden=!S.itens.length;
-  $('titulo').textContent=S.itens.length?`${f.length} ${f.length===1?'projeto':'projetos'} para “${S.q}”`:`Nada encontrado para “${S.q}”`;
-  $('sub').textContent='O GitHub foi consultado por: '+S.consultas.map(c=>c.s).join(', ')+(S.parcial?'. Parte da busca falhou, então podem faltar projetos.':'');
+const ref=p=>S.base+(p?'&p='+encodeURIComponent(p):'');
+const inteiro=n=>n.toLocaleString('pt-BR');
+const linha=(r,n)=>{
+  const dias=Math.max(1,(Date.now()-new Date(r.created_at))/864e5),v=S.x?.ver;
+  const extra=v==='novos'?[`criado ${quando(r.created_at)}`,`média de ${fmt(Math.round(r.stargazers_count/dias))} estrelas por dia`]:v==='copias'?[`${fmt(r.forks_count)} cópias`]:[r.archived?'arquivado':'atualizado '+quando(r.pushed_at)];
+  return `<li data-id="${+r.id}"${sel===r?' class="sel"':''}><div class="capa"><div class="img">${r.capa?foto(r.capa):`<img class="av" src="${esc(avatar(r,104))}" alt="" loading="lazy">`}</div>${S.x?`<span class="lugar">${n}</span>`:''}</div><div>
+    <h3><a href="${esc(ref(r.full_name))}"${sel===r?' aria-current="true"':''}>${esc(r.name).replace(/_/g,'_<wbr>')}</a> <small>de ${esc(r.owner?.login)}</small></h3>
+    <p class="resumo" id="r${+r.id}">${esc(r.resumo||r.description||'Lendo a documentação…')}</p>
+    <div class="fatos"><span class="est" role="img" aria-label="${fmt(r.stargazers_count)} estrelas">${ESTRELA}${fmt(r.stargazers_count)}</span>${r.language?`<span>${esc(r.language)}</span>`:''}${extra.map(e=>`<span>${esc(e)}</span>`).join('')}${LIVRES.has(spdx(r))?'<span class="sim">permite uso comercial</span>':''}</div></div></li>`;
+};
+// "desde" acrescenta só as linhas novas, sem refazer as que já estão na tela.
+function desenhar(desde=0){
+  const f=filtrados(),v=f.slice(0,S.mostrar),novos=v.slice(desde);
+  if(S.x)titulosExplorar();
+  else{
+    $('filtros').hidden=!S.itens.length;
+    $('titulo').textContent=S.itens.length?`${f.length} ${f.length===1?'projeto':'projetos'} para “${S.q}”`:`Nada encontrado para “${S.q}”`;
+    $('sub').textContent='O GitHub foi consultado por: '+S.consultas.map(c=>c.s).join(', ')+(S.parcial?'. Parte da busca falhou, então podem faltar projetos.':'');
+  }
   $('duas').className='duas'+(S.itens.length?' com':'');
   $('lista').hidden=!v.length;
-  $('lista').innerHTML=v.map(r=>`<li data-id="${+r.id}"${sel===r?' class="sel"':''}><div class="capa">${r.capa?foto(r.capa):`<img class="av" src="${esc(avatar(r,104))}" alt="" loading="lazy">`}</div><div>
-    <h3><a href="${esc(elo(S.q,r.full_name))}"${sel===r?' aria-current="true"':''}>${esc(r.name).replace(/_/g,'_<wbr>')}</a> <small>de ${esc(r.owner?.login)}</small></h3>
-    <p class="resumo" id="r${+r.id}">${esc(r.resumo||r.description||'Lendo a documentação…')}</p>
-    <div class="fatos"><span class="est" role="img" aria-label="${fmt(r.stargazers_count)} estrelas">${ESTRELA}${fmt(r.stargazers_count)}</span>${r.language?`<span>${esc(r.language)}</span>`:''}<span>${r.archived?'arquivado':'atualizado '+esc(quando(r.pushed_at))}</span>${LIVRES.has(spdx(r))?'<span class="sim">permite uso comercial</span>':''}</div></div></li>`).join('');
+  const html=novos.map((r,i)=>linha(r,desde+i+1)).join('');
+  if(desde)$('lista').insertAdjacentHTML('beforeend',html);else{olho.disconnect();$('lista').innerHTML=html}
   if(S.itens.length&&!f.length)$('estado').innerHTML='<div class="aviso"><b>Nenhum projeto com esses filtros</b>Troque a linguagem ou desmarque o uso comercial para ver os outros.</div>';
-  else if(!S.itens.length)$('estado').innerHTML='<div class="aviso"><b>Tente com menos palavras</b>Use só o assunto principal, como “logística” ou “estoque”.</div>';
+  else if(!S.itens.length)$('estado').innerHTML=S.x?'<div class="aviso"><b>Nenhum projeto com esses filtros</b>Tire um dos filtros ou aumente o período.</div>':'<div class="aviso"><b>Tente com menos palavras</b>Use só o assunto principal, como “logística” ou “estoque”.</div>';
   else $('estado').innerHTML='';
-  const sobra=f.length-v.length;
-  $('mais').disabled=false;$('mais').hidden=!sobra&&!S.consultas.some(resta);
-  $('mais').textContent=sobra?`Mostrar mais (${sobra})`:'Buscar mais no GitHub';
-  resumir(v);
-  olho.disconnect();for(const li of $('lista').children)if(!li.querySelector('.foto'))olho.observe(li);
+  const sobra=f.length-v.length,ha=S.x?!S.fim:S.consultas.some(resta);
+  $('mais').disabled=false;$('mais').hidden=!sobra&&!ha;
+  $('mais').textContent=S.x?'Mostrar mais':sobra?`Mostrar mais (${sobra})`:'Buscar mais no GitHub';
+  resumir(novos);
+  for(const li of[...$('lista').children].slice(desde))if(!li.querySelector('.foto'))olho.observe(li);
 }
 async function resumir(rs){
   const falta=rs.filter(r=>!r.resumo);if(!falta.length)return;
@@ -493,7 +561,7 @@ const foto=u=>`<img class="foto" src="${esc(u)}" alt="" referrerpolicy="no-refer
 function testa(u){return new Promise(ok=>{const i=new Image(),t=setTimeout(()=>{i.src='';ok(false)},12000);i.referrerPolicy='no-referrer';i.onload=()=>{clearTimeout(t);ok(serve(i))};i.onerror=()=>{clearTimeout(t);ok(false)};i.src=u})}
 async function acharCapa(r){
   if(r.capa===undefined){r.capa='';for(const u of imagens(r,await readme(r)).filter(u=>!/\.gif/i.test(u)).slice(0,3))if(await testa(u)){r.capa=u;break}}
-  const c=r.capa&&$('lista').querySelector(`li[data-id="${+r.id}"] .capa`);
+  const c=r.capa&&$('lista').querySelector(`li[data-id="${+r.id}"] .img`);
   if(c&&!c.querySelector('.foto'))c.innerHTML=foto(r.capa);
 }
 const olho=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){olho.unobserve(e.target);const r=S.itens.find(x=>x.id===+e.target.dataset.id);if(r)acharCapa(r)}},{rootMargin:'150px'});
@@ -564,25 +632,108 @@ function galeria(r,md){
   }
 }
 
+/* ---------- Explorar ---------- */
+const ABAS={estrelas:'Mais estrelas',novos:'Novos em alta',copias:'Mais copiados'};
+const OP={
+ tema:[['','Todos os temas'],['ai','Inteligência artificial'],['android','Apps Android'],['ios','Apps iPhone'],['automation','Automação'],['database','Banco de dados'],['home-automation','Casa inteligente'],['chatbot','Chatbots'],['data-visualization','Dados e gráficos'],['design','Design'],['education','Educação'],['erp','Gestão de empresa'],['finance','Finanças'],['game','Jogos'],['logistics','Logística'],['ecommerce','Loja virtual'],['music','Música'],['productivity','Produtividade'],['self-hosted','Para hospedar você mesmo'],['healthcare','Saúde'],['security','Segurança'],['website','Sites'],['video','Vídeo'],['whatsapp','WhatsApp'],['brasil','Feitos no Brasil']],
+ ling:[['','Todas as linguagens'],...['C','C#','C++','CSS','Dart','Go','HTML','Java','JavaScript','Jupyter Notebook','Kotlin','Lua','PHP','Python','Ruby','Rust','Shell','Swift','TypeScript','Vue'].map(x=>[x,x])],
+ min:[['','Todas as estrelas'],['100','Mais de 100'],['1000','Mais de mil'],['10000','Mais de 10 mil'],['ate500','Pouco conhecidos']],
+ quando:[['','Qualquer data'],['7','Ativos na semana'],['30','Ativos no mês'],['365','Ativos no ano']],
+ novos:[['7','Criados na semana'],['','Criados no mês'],['90','Criados em 3 meses'],['365','Criados no ano']]};
+const LIC_API='mit apache-2.0 gpl-3.0 agpl-3.0 gpl-2.0 bsd-3-clause bsd-2-clause mpl-2.0 lgpl-3.0 lgpl-2.1 unlicense isc cc0-1.0 epl-2.0 0bsd'.split(' ').map(l=>'license:'+l).join(' ');
+const cacheX=new Map();
+const vale=(l,v)=>OP[l].some(o=>o[0]===v)?v:'';
+function lerFiltros(ps){
+  const g=k=>ps.get(k)||'',ver=Object.hasOwn(ABAS,g('ver'))?g('ver'):'estrelas';
+  return{ver,palavra:g('palavra').slice(0,60),tema:vale('tema',g('tema')),ling:vale('ling',g('ling')),min:vale('min',g('min')),quando:vale(ver==='novos'?'novos':'quando',g('quando')),livre:g('livre')==='1'?'1':''};
+}
+function eloX(f){
+  let h='#!explorar';for(const k of['ver','palavra','tema','ling','min','quando','livre'])if(f[k]&&!(k==='ver'&&f[k]==='estrelas'))h+=`&${k}=${encodeURIComponent(f[k])}`;return h;
+}
+const usados=f=>['palavra','tema','ling','min','quando','livre'].filter(k=>f[k]).length;
+function modo(x){
+  $('abas').hidden=$('xfiltros').hidden=$('xabrir').hidden=!x;
+  if(x)$('nav').setAttribute('aria-current','page');else $('nav').removeAttribute('aria-current');
+}
+function painelFiltros(f){
+  const opc=(l,v)=>l.map(([a,b])=>`<option value="${esc(a)}"${a===v?' selected':''}>${esc(b)}</option>`).join('');
+  // Ao trocar de aba o período recomeça, porque muda de sentido.
+  $('abas').innerHTML=Object.entries(ABAS).map(([k,t])=>`<a href="${esc(eloX({...f,ver:k,quando:''}))}"${k===f.ver?' aria-current="page"':''}>${t}</a>`).join('');
+  $('xpalavra').value=f.palavra;$('xtema').innerHTML=opc(OP.tema,f.tema);$('xling').innerHTML=opc(OP.ling,f.ling);$('xmin').innerHTML=opc(OP.min,f.min);
+  $('xquando').innerHTML=opc(f.ver==='novos'?OP.novos:OP.quando,f.quando);$('xlivre').checked=!!f.livre;
+  for(const k of['palavra','tema','ling','min','quando'])$('x'+k).classList.toggle('usado',!!f[k]);
+  const n=usados(f);$('xlimpar').hidden=!n;$('xlimpar').href=eloX({ver:f.ver});
+  $('xabrir').textContent=n?`Filtros (${n})`:'Filtros';
+}
+function titulosExplorar(){
+  const f=S.x,ate={7:'na última semana',90:'nos últimos 3 meses',365:'no último ano'}[f.quando]||'no último mês';
+  $('titulo').textContent={estrelas:'Projetos com mais estrelas',novos:'Projetos novos em alta',copias:'Projetos mais copiados'}[f.ver];
+  $('sub').textContent=(S.total===undefined?'':`Cerca de ${inteiro(S.total)} ${S.total===1?'projeto':'projetos'}. `)+{estrelas:'A estrela é o “gostei” do GitHub.',novos:`Criados ${ate}, dos que têm mais estrelas para os que têm menos.`,copias:'Copiar (fork) é o que programadores fazem para usar ou adaptar um projeto.'}[f.ver]+(S.palavraEn&&S.palavraEn!==semAcento(f.palavra.toLowerCase())?` Palavra pesquisada em inglês: ${S.palavraEn}.`:'');
+}
+async function paginaX(x){
+  const f=x.x,dia=n=>{const d=new Date(Date.now()-n*864e5);return d.toISOString().slice(0,10)},b=[];
+  if(x.palavraEn)b.push(x.palavraEn);
+  if(f.tema)b.push('topic:'+f.tema);
+  if(f.ling)b.push(`language:"${f.ling}"`);
+  if(f.livre)b.push(LIC_API);
+  if(f.ver==='novos')b.push('created:>='+dia(+f.quando||30));else if(f.quando)b.push('pushed:>='+dia(+f.quando));
+  const copias=f.ver==='copias',lo=f.min==='ate500'?10:+f.min||1;
+  // O GitHub entrega no máximo mil por consulta; "teto" continua de onde a anterior parou.
+  const hi=copias?(f.min==='ate500'?500:0):x.teto??(f.min==='ate500'?500:0);
+  b.push(hi?`stars:${lo}..${hi}`:`stars:>=${lo}`);
+  if(copias&&x.teto!==undefined)b.push(`forks:0..${x.teto}`);
+  const j=await github(`/search/repositories?sort=${copias?'forks':'stars'}&order=desc&per_page=100&page=${x.pag+1}&q=${encodeURIComponent(b.join(' '))}`);
+  x.pag++;x.total??=j.total_count;
+  let n=0;for(const it of j.items)if(!x.mapa.has(it.id)){it.description=(it.description||'').replace(/:[a-z0-9_+-]+:/g,'').trim();x.mapa.set(it.id,it);x.itens.push(it);n++}
+  if(!j.items.length||x.pag*100>=j.total_count)x.fim=true;
+  else if(x.pag>=10){
+    const ult=j.items.at(-1),t=copias?ult.forks_count:ult.stargazers_count;
+    if(t===x.teto||t<(copias?1:lo))x.fim=true;else{x.teto=t;x.pag=0}
+  }
+  return n;
+}
+async function explorar(f){
+  const eu=++vez,base=eloX(f);clearInterval(relogio);
+  document.title=ABAS[f.ver]+' · Buscador de projetos';document.body.className='buscou';$('temas').hidden=true;$('saida').hidden=false;$('filtros').hidden=true;$('q').value='';
+  sel=null;if($('det').open)$('det').close();
+  modo(true);painelFiltros(f);$('q').blur();
+  S={x:f,q:'',base,itens:[]};titulosExplorar();$('duas').className='duas';esqueleto();
+  try{
+    let x=cacheX.get(base);
+    if(!x){
+      x={x:f,q:'',base,itens:[],mapa:new Map(),pag:0,palavraEn:''};
+      if(f.palavra)x.palavraEn=(termos(await paraIngles(f.palavra)).join(' ')||termos(f.palavra).join(' '));
+      await paginaX(x);cacheX.set(base,x);
+    }
+    if(eu!==vez)return false;
+    S=x;S.mostrar=POR_VEZ;desenhar();return true;
+  }catch(e){if(eu===vez)falhou(e,base);return false}
+}
+
 /* ---------- Endereço e ligações ---------- */
 function lembrar(q){try{const l=[q,...recentes().filter(x=>x.toLowerCase()!==q.toLowerCase())].slice(0,5);localStorage.setItem('buscas',JSON.stringify(l))}catch{}}
 function recentes(){try{const l=JSON.parse(localStorage.getItem('buscas')||'[]');return Array.isArray(l)?l.filter(x=>typeof x==='string'):[]}catch{return[]}}
 
 function chips(){const rec=recentes(),l=rec.length?rec:EXEMPLOS;$('chips').innerHTML=`<span>${rec.length?'Suas últimas buscas:':'Outras ideias:'}</span>`+l.map(x=>`<button type="button">${esc(x)}</button>`).join('')}
-let qAtual='',veioDaLista=false;
+let atual='',veioDaLista=false;
 const ir=q=>{q=q.trim().replace(/\s+/g,' ');if(!q)return $('q').focus();const h=elo(q);if(location.hash===h)refazer();else location.hash=h};
-const ler_endereco=()=>{const [a,...b]=location.hash.slice(1).split('&'),d=x=>{try{return decodeURIComponent(x)}catch{return ''}};return{q:d(a).trim(),p:d((b.find(x=>x.startsWith('p='))||'').slice(2))}};
+const ler_endereco=()=>{
+  const [a,...b]=location.hash.slice(1).split('&'),d=x=>{try{return decodeURIComponent(x)}catch{return ''}};
+  const ps=new Map(b.map(x=>{const i=x.indexOf('=');return[x.slice(0,i),d(x.slice(i+1))]})),p=ps.get('p')||'';
+  if(a==='!explorar'){const f=lerFiltros(ps);return{f,p,chave:eloX(f)}}
+  const q=d(a).trim();return{q,p,chave:q};
+};
 async function rota(){
-  const {q,p}=ler_endereco();
-  if(!q){
-    vez++;vezDet++;qAtual='';sel=null;clearInterval(relogio);if($('det').open)$('det').close();
+  const {q,f,chave}=ler_endereco();
+  if(!chave){
+    vez++;vezDet++;atual='';sel=null;modo(false);clearInterval(relogio);if($('det').open)$('det').close();
     document.body.className='home';document.title='Buscador de projetos';$('temas').hidden=false;$('saida').hidden=true;$('q').value='';chips();
     if(largo.matches)$('q').focus({preventScroll:true});return;
   }
-  if(q!==qAtual){
-    qAtual=q;scrollTo(0,0);
-    if(!await buscar(q)){return}
-    if(ler_endereco().q!==q)return;
+  if(chave!==atual){
+    atual=chave;scrollTo(0,0);
+    if(!await(f?explorar(f):buscar(q)))return;
+    if(ler_endereco().chave!==chave)return;
   }
   const alvo=ler_endereco().p;
   let r=alvo&&S.itens.find(x=>x.full_name===alvo);
@@ -594,7 +745,7 @@ async function rota(){
 function fechar(){
   if(!$('det').matches(':modal'))return;
   if(veioDaLista){veioDaLista=false;history.back()}
-  else{history.replaceState(null,'',elo(S.q));$('det').close()}
+  else{history.replaceState(null,'',S.base);$('det').close()}
 }
 $('grade').innerHTML=TEMAS.map(([t,q,i,n,c])=>`<a class="tema" href="${esc(elo(q))}" style="--c:${c}"><strong>${esc(t)}</strong><span>Tela do ${esc(n)}</span><img src="img/${i}.webp" alt="" width="640" height="440"></a>`).join('');
 $('form').onsubmit=e=>{e.preventDefault();$('q').blur();ir($('q').value)};
@@ -605,12 +756,19 @@ $('mais').onclick=async()=>{
   const n=$('lista').children.length,b=$('mais'),eu=vez;
   if(filtrados().length<=n){
     b.disabled=true;b.textContent='Buscando mais…';
-    try{await pagina(S)}catch(e){if(eu===vez){b.disabled=false;b.textContent=e instanceof Limite?`Limite do GitHub: tente de novo em ${e.seg} s`:'Falhou. Tentar de novo'}return}
+    try{await(S.x?paginaX(S):pagina(S))}catch(e){if(eu===vez){b.disabled=false;b.textContent=e instanceof Limite?`Limite do GitHub: tente de novo em ${e.seg} s`:'Falhou. Tentar de novo'}return}
     if(eu!==vez)return;
-    linguagens();
+    if(!S.x)linguagens();
   }
-  S.mostrar=n+POR_VEZ;desenhar();$('lista').children[n]?.querySelector('a')?.focus({preventScroll:true});
+  S.mostrar=n+POR_VEZ;desenhar(S.x||$('ordem').value==='rel'?n:0);$('lista').children[n]?.querySelector('a')?.focus({preventScroll:true});
 };
+const filtrar=()=>{
+  const f={ver:ler_endereco().f?.ver||'estrelas',livre:$('xlivre').checked?'1':'',palavra:$('xpalavra').value.trim()};for(const k of['tema','ling','min','quando'])f[k]=$('x'+k).value;
+  const h=eloX(f);if(h!==atual)location.hash=h;
+};
+$('xfiltros').onsubmit=e=>{e.preventDefault();filtrar()};
+for(const id of['xpalavra','xtema','xling','xmin','xquando','xlivre'])$(id).onchange=filtrar;
+$('xabrir').onclick=()=>{const a=$('xfiltros').classList.toggle('aberto');$('xabrir').setAttribute('aria-expanded',a)};
 $('fechar').onclick=fechar;
 $('det').oncancel=e=>{e.preventDefault();fechar()};
 $('det').onclick=e=>{if(e.target===$('det'))fechar()};
