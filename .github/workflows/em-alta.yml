@@ -1,0 +1,32 @@
+name: Projetos em alta
+
+on:
+  schedule:
+    - cron: '23 9 * * *' # todo dia, por volta de 6h23 em Brasília
+  workflow_dispatch: # botão "Run workflow" na aba Actions
+
+permissions:
+  contents: write # só para salvar os arquivos da pasta dados
+
+concurrency:
+  group: em-alta
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Coletar
+        run: node .github/scripts/em-alta.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Salvar
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add dados
+          git diff --cached --quiet && exit 0
+          git commit -m "Atualiza os projetos em alta"
+          git pull --rebase
+          git push
