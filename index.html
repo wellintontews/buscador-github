@@ -70,7 +70,7 @@ h1{font-size:clamp(34px,4.6vw,56px);line-height:1.04;letter-spacing:-.02em;max-w
 .tema img{display:block;width:100%;flex:1;min-height:0;margin-top:14px;object-fit:cover;object-position:left top;border-radius:10px 0 0 0;box-shadow:0 0 0 1px rgb(32 29 24/.16);transition:translate .18s ease-out}
 .tema:hover img{translate:-5px -5px}
 
-.atalhos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:32px}
+.atalhos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:32px}
 .atalhos a{padding:18px 20px;border-radius:var(--r);background:var(--sel);text-decoration:none}
 .atalhos a:hover strong{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
 .atalhos strong{display:block;font:600 21px/1.2 Gabarito,Figtree,sans-serif}
@@ -120,6 +120,7 @@ li:hover .capa,.sel .capa{background:var(--bg)}
 .fatos{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:6px;color:var(--mute);font-size:14px}
 .fatos span{display:inline-flex;align-items:center;gap:5px}
 .fatos .est{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.fatos .ganho{color:var(--ink);font-weight:600}
 .fatos .sim{color:var(--ok)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border:1px solid var(--mute);border-radius:10px;background:var(--bg);color:var(--ink);font-weight:600;text-decoration:none}
 .btn:hover{border-color:var(--ink);background:var(--soft)}
@@ -225,7 +226,7 @@ footer{border-top:1px solid var(--rule);padding-block:20px;color:var(--mute);fon
 
 <main class="band"><div class="wrap">
   <section class="temas" id="temas">
-  <div class="atalhos"><a href="#!explorar"><strong>Mais estrelas do GitHub</strong><span>Os projetos favoritos de todos os tempos</span></a><a href="#!explorar&amp;ver=novos"><strong>Novos em alta</strong><span>Criados há pouco tempo e já com muitas estrelas</span></a></div>
+  <div class="atalhos"><a href="#!explorar"><strong>Mais estrelas</strong><span>Os projetos favoritos de todos os tempos</span></a><a href="#!explorar&amp;ver=alta"><strong>Em alta hoje</strong><span>Os que mais ganharam estrelas no último dia</span></a><a href="#!explorar&amp;ver=novos"><strong>Novidades</strong><span>Criados há pouco tempo e já com muitas estrelas</span></a></div>
   <h2>Comece por um tema</h2><div class="grade" id="grade"></div></section>
   <div id="saida" hidden>
     <div class="barra">
@@ -441,11 +442,11 @@ const ref=p=>S.base+(p?'&p='+encodeURIComponent(p):'');
 const inteiro=n=>n.toLocaleString('pt-BR');
 const linha=(r,n)=>{
   const dias=Math.max(1,(Date.now()-new Date(r.created_at))/864e5),v=S.x?.ver;
-  const extra=v==='novos'?[`criado ${quando(r.created_at)}`,`média de ${fmt(Math.round(r.stargazers_count/dias))} estrelas por dia`]:v==='copias'?[`${fmt(r.forks_count)} cópias`]:[r.archived?'arquivado':'atualizado '+quando(r.pushed_at)];
-  return `<li data-id="${+r.id}"${sel===r?' class="sel"':''}><div class="capa"><div class="img">${r.capa?foto(r.capa):`<img class="av" src="${esc(avatar(r,104))}" alt="" loading="lazy">`}</div>${S.x?`<span class="lugar">${n}</span>`:''}</div><div>
+  const extra=v==='alta'?[`+${fmt(r.ganho)} ${r.ganho===1?'estrela':'estrelas'} ${{'':'hoje',7:'na semana',30:'no mês'}[S.x.quando]}`]:v==='novos'?[`criado ${quando(r.created_at)}`,`média de ${fmt(Math.round(r.stargazers_count/dias))} estrelas por dia`]:v==='copias'?[`${fmt(r.forks_count)} cópias`]:[r.archived?'arquivado':'atualizado '+quando(r.pushed_at)];
+  return `<li data-id="${+r.id}"${sel===r?' class="sel"':''}><div class="capa"><div class="img">${r.capa?foto(r.capa):`<img class="av" src="${esc(avatar(r,104))}" alt="">`}</div>${S.x?`<span class="lugar">${n}</span>`:''}</div><div>
     <h3><a href="${esc(ref(r.full_name))}"${sel===r?' aria-current="true"':''}>${esc(r.name).replace(/_/g,'_<wbr>')}</a> <small>de ${esc(r.owner?.login)}</small></h3>
     <p class="resumo" id="r${+r.id}">${esc(r.resumo||r.description||'Lendo a documentação…')}</p>
-    <div class="fatos"><span class="est" role="img" aria-label="${fmt(r.stargazers_count)} estrelas">${ESTRELA}${fmt(r.stargazers_count)}</span>${r.language?`<span>${esc(r.language)}</span>`:''}${extra.map(e=>`<span>${esc(e)}</span>`).join('')}${LIVRES.has(spdx(r))?'<span class="sim">permite uso comercial</span>':''}</div></div></li>`;
+    <div class="fatos"><span class="est" role="img" aria-label="${fmt(r.stargazers_count)} estrelas">${ESTRELA}${fmt(r.stargazers_count)}</span>${r.language?`<span>${esc(r.language)}</span>`:''}${extra.map(e=>`<span${v==='alta'?' class="ganho"':''}>${esc(e)}</span>`).join('')}${LIVRES.has(spdx(r))?'<span class="sim">permite uso comercial</span>':''}</div></div></li>`;
 };
 // "desde" acrescenta só as linhas novas, sem refazer as que já estão na tela.
 function desenhar(desde=0){
@@ -461,7 +462,7 @@ function desenhar(desde=0){
   const html=novos.map((r,i)=>linha(r,desde+i+1)).join('');
   if(desde)$('lista').insertAdjacentHTML('beforeend',html);else{olho.disconnect();$('lista').innerHTML=html}
   if(S.itens.length&&!f.length)$('estado').innerHTML='<div class="aviso"><b>Nenhum projeto com esses filtros</b>Troque a linguagem ou desmarque o uso comercial para ver os outros.</div>';
-  else if(!S.itens.length)$('estado').innerHTML=S.x?'<div class="aviso"><b>Nenhum projeto com esses filtros</b>Tire um dos filtros ou aumente o período.</div>':'<div class="aviso"><b>Tente com menos palavras</b>Use só o assunto principal, como “logística” ou “estoque”.</div>';
+  else if(!S.itens.length)$('estado').innerHTML=S.x?(S.x.ver==='alta'&&faltaPara(S.x.quando)?`<div class="aviso"><b>Esta lista começa em ${faltaPara(S.x.quando)}</b>Ela é calculada com a coleta diária do site, que começou em ${diaCurto(ALTA.inicio)}. Até lá, veja a de hoje.</div>`:'<div class="aviso"><b>Nenhum projeto com esses filtros</b>Tire um dos filtros ou mude o período.</div>'):'<div class="aviso"><b>Tente com menos palavras</b>Use só o assunto principal, como “logística” ou “estoque”.</div>';
   else $('estado').innerHTML='';
   const sobra=f.length-v.length,ha=S.x?!S.fim:S.consultas.some(resta);
   $('mais').disabled=false;$('mais').hidden=!sobra&&!ha;
@@ -633,19 +634,21 @@ function galeria(r,md){
 }
 
 /* ---------- Explorar ---------- */
-const ABAS={estrelas:'Mais estrelas',novos:'Novos em alta',copias:'Mais copiados'};
+const ABAS={estrelas:'Mais estrelas',alta:'Em alta',novos:'Novidades',copias:'Mais copiados'};
+const PERIODO_ALTA={'':'hoje',7:'semana',30:'mes'};
 const OP={
  tema:[['','Todos os temas'],['ai','Inteligência artificial'],['android','Apps Android'],['ios','Apps iPhone'],['automation','Automação'],['database','Banco de dados'],['home-automation','Casa inteligente'],['chatbot','Chatbots'],['data-visualization','Dados e gráficos'],['design','Design'],['education','Educação'],['erp','Gestão de empresa'],['finance','Finanças'],['game','Jogos'],['logistics','Logística'],['ecommerce','Loja virtual'],['music','Música'],['productivity','Produtividade'],['self-hosted','Para hospedar você mesmo'],['healthcare','Saúde'],['security','Segurança'],['website','Sites'],['video','Vídeo'],['whatsapp','WhatsApp'],['brasil','Feitos no Brasil']],
  ling:[['','Todas as linguagens'],...['C','C#','C++','CSS','Dart','Go','HTML','Java','JavaScript','Jupyter Notebook','Kotlin','Lua','PHP','Python','Ruby','Rust','Shell','Swift','TypeScript','Vue'].map(x=>[x,x])],
  min:[['','Todas as estrelas'],['100','Mais de 100'],['1000','Mais de mil'],['10000','Mais de 10 mil'],['ate500','Pouco conhecidos']],
  quando:[['','Qualquer data'],['7','Ativos na semana'],['30','Ativos no mês'],['365','Ativos no ano']],
+ alta:[['','Hoje'],['7','Na semana'],['30','No mês']],
  novos:[['7','Criados na semana'],['','Criados no mês'],['90','Criados em 3 meses'],['365','Criados no ano']]};
 const LIC_API='mit apache-2.0 gpl-3.0 agpl-3.0 gpl-2.0 bsd-3-clause bsd-2-clause mpl-2.0 lgpl-3.0 lgpl-2.1 unlicense isc cc0-1.0 epl-2.0 0bsd'.split(' ').map(l=>'license:'+l).join(' ');
 const cacheX=new Map();
 const vale=(l,v)=>OP[l].some(o=>o[0]===v)?v:'';
 function lerFiltros(ps){
   const g=k=>ps.get(k)||'',ver=Object.hasOwn(ABAS,g('ver'))?g('ver'):'estrelas';
-  return{ver,palavra:g('palavra').slice(0,60),tema:vale('tema',g('tema')),ling:vale('ling',g('ling')),min:vale('min',g('min')),quando:vale(ver==='novos'?'novos':'quando',g('quando')),livre:g('livre')==='1'?'1':''};
+  return{ver,palavra:g('palavra').slice(0,60),tema:vale('tema',g('tema')),ling:vale('ling',g('ling')),min:vale('min',g('min')),quando:vale(OP[ver]?ver:'quando',g('quando')),livre:g('livre')==='1'?'1':''};
 }
 function eloX(f){
   let h='#!explorar';for(const k of['ver','palavra','tema','ling','min','quando','livre'])if(f[k]&&!(k==='ver'&&f[k]==='estrelas'))h+=`&${k}=${encodeURIComponent(f[k])}`;return h;
@@ -659,16 +662,40 @@ function painelFiltros(f){
   const opc=(l,v)=>l.map(([a,b])=>`<option value="${esc(a)}"${a===v?' selected':''}>${esc(b)}</option>`).join('');
   // Ao trocar de aba o período recomeça, porque muda de sentido.
   $('abas').innerHTML=Object.entries(ABAS).map(([k,t])=>`<a href="${esc(eloX({...f,ver:k,quando:''}))}"${k===f.ver?' aria-current="page"':''}>${t}</a>`).join('');
+  $('abas').querySelector('[aria-current]')?.scrollIntoView({block:'nearest',inline:'nearest'});
   $('xpalavra').value=f.palavra;$('xtema').innerHTML=opc(OP.tema,f.tema);$('xling').innerHTML=opc(OP.ling,f.ling);$('xmin').innerHTML=opc(OP.min,f.min);
-  $('xquando').innerHTML=opc(f.ver==='novos'?OP.novos:OP.quando,f.quando);$('xlivre').checked=!!f.livre;
+  $('xquando').innerHTML=opc(f.ver==='alta'?OP.alta.map(([a,b])=>[a,b+(faltaPara(a)?` (a partir de ${faltaPara(a)})`:'')]):OP[f.ver]||OP.quando,f.quando);$('xlivre').checked=!!f.livre;
   for(const k of['palavra','tema','ling','min','quando'])$('x'+k).classList.toggle('usado',!!f[k]);
   const n=usados(f);$('xlimpar').hidden=!n;$('xlimpar').href=eloX({ver:f.ver});
   $('xabrir').textContent=n?`Filtros (${n})`:'Filtros';
 }
+// Dados da coleta diária (.github/workflows/em-alta.yml).
+let ALTA=null;
+const diaCurto=d=>new Date(d+'T12:00:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
+function faltaPara(n){
+  if(!ALTA||!+n||ALTA[PERIODO_ALTA[n]].length)return'';
+  const d=new Date(ALTA.inicio+'T12:00:00');d.setDate(d.getDate()+ +n-1);
+  return d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
+}
+async function carregarAlta(){
+  if(ALTA)return ALTA;
+  for(const u of['https://raw.githubusercontent.com/wellintontews/buscador-github/main/dados/em-alta.json','dados/em-alta.json']){
+    try{const x=await comTempo(u,{},20000);if(x.ok)return ALTA=await x.json()}catch{}
+  }
+  throw Error('rede');
+}
+async function listaAlta(f,base){
+  const d=await carregarAlta(),pt=termos(f.palavra),en=f.palavra?termos(await paraIngles(f.palavra)):[];
+  const itens=d[PERIODO_ALTA[f.quando]].map(([n,ganho])=>({...d.repos[n],ganho})).filter(r=>{
+    const e=r.stargazers_count,t=semAcento([r.name,r.description,...r.topics].join(' ').toLowerCase()),tem=ts=>ts.length&&ts.every(k=>t.includes(k));
+    return(!f.tema||r.topics.includes(f.tema))&&(!f.ling||r.language===f.ling)&&(!f.livre||LIVRES.has(spdx(r)))&&(!f.palavra||tem(pt)||tem(en))&&(f.min==='ate500'?e<=500:e>=(+f.min||0));
+  });
+  return{x:f,q:'',base,itens,total:itens.length,fim:true};
+}
 function titulosExplorar(){
   const f=S.x,ate={7:'na última semana',90:'nos últimos 3 meses',365:'no último ano'}[f.quando]||'no último mês';
-  $('titulo').textContent={estrelas:'Projetos com mais estrelas',novos:'Projetos novos em alta',copias:'Projetos mais copiados'}[f.ver];
-  $('sub').textContent=(S.total===undefined?'':`Cerca de ${inteiro(S.total)} ${S.total===1?'projeto':'projetos'}. `)+{estrelas:'A estrela é o “gostei” do GitHub.',novos:`Criados ${ate}, dos que têm mais estrelas para os que têm menos.`,copias:'Copiar (fork) é o que programadores fazem para usar ou adaptar um projeto.'}[f.ver]+(S.palavraEn&&S.palavraEn!==semAcento(f.palavra.toLowerCase())?` Palavra pesquisada em inglês: ${S.palavraEn}.`:'');
+  $('titulo').textContent={estrelas:'Projetos com mais estrelas',alta:{'':'Em alta hoje',7:'Em alta na semana',30:'Em alta no mês'}[f.quando],novos:'Projetos novos mais estrelados',copias:'Projetos mais copiados'}[f.ver];
+  $('sub').textContent=(S.total===undefined?'':`${f.ver==='alta'?'':'Cerca de '}${inteiro(S.total)} ${S.total===1?'projeto':'projetos'}. `)+{estrelas:'A estrela é o “gostei” do GitHub.',alta:'Os que mais ganharam estrelas '+(f.quando?'desde que entraram na nossa lista diária':'no último dia')+(ALTA?`. Lista feita em ${new Date(ALTA.coletado).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}.`:'.'),novos:`Criados ${ate}, dos que têm mais estrelas para os que têm menos.`,copias:'Copiar (fork) é o que programadores fazem para usar ou adaptar um projeto.'}[f.ver]+(S.palavraEn&&S.palavraEn!==semAcento(f.palavra.toLowerCase())?` Palavra pesquisada em inglês: ${S.palavraEn}.`:'');
 }
 async function paginaX(x){
   const f=x.x,dia=n=>{const d=new Date(Date.now()-n*864e5);return d.toISOString().slice(0,10)},b=[];
@@ -700,6 +727,7 @@ async function explorar(f){
   S={x:f,q:'',base,itens:[]};titulosExplorar();$('duas').className='duas';esqueleto();
   try{
     let x=cacheX.get(base);
+    if(!x&&f.ver==='alta'){x=await listaAlta(f,base);if(eu!==vez)return false;cacheX.set(base,x);painelFiltros(f)}
     if(!x){
       x={x:f,q:'',base,itens:[],mapa:new Map(),pag:0,palavraEn:''};
       if(f.palavra)x.palavraEn=(termos(await paraIngles(f.palavra)).join(' ')||termos(f.palavra).join(' '));

@@ -3,7 +3,7 @@
 //    mês (?since=) são vedadas a robôs no robots.txt, por isso não são lidas.
 // 2. Busca os dados de cada projeto na API oficial e guarda a contagem de estrelas do dia.
 // 3. Calcula a semana e o mês com esse histórico próprio.
-import { readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 
 const LINGUAGENS = ['', 'python', 'javascript', 'typescript', 'java', 'go', 'rust', 'php', 'c%23', 'c++', 'kotlin', 'swift', 'dart', 'ruby', 'html', 'shell'];
 const DIAS = 30, MAX = 300;
@@ -31,7 +31,7 @@ for (const l of LINGUAGENS) {
   // A lista geral é indispensável; uma linguagem que falhe só deixa a coleta menor.
   if (!l && lista.length < 5) throw new Error('A lista geral veio vazia. A página do GitHub pode ter mudado.');
   for (const [n, g] of lista) hoje.set(n, Math.max(g, hoje.get(n) || 0));
-  await espera(1500);
+  await espera(1000);
 }
 
 const hist = await readFile(HIST, 'utf8').then(JSON.parse).catch(e => { if (e.code === 'ENOENT') return { inicio: dia(), repos: {} }; throw e; });
@@ -91,6 +91,7 @@ for (const [n] of Object.values(listas).flat()) {
     default_branch: r.defaultBranchRef?.name || 'main', topics: r.repositoryTopics.nodes.map(t => t.topic.name),
   };
 }
+await mkdir('dados', { recursive: true });
 await writeFile(SAIDA, JSON.stringify({ coletado: new Date().toISOString(), inicio: hist.inicio, ...listas, repos }) + '\n');
 await writeFile(HIST, JSON.stringify({ inicio: hist.inicio, repos: novo }) + '\n');
 console.log(`Hoje ${listas.hoje.length}, semana ${listas.semana.length}, mês ${listas.mes.length}, acompanhados ${Object.keys(novo).length}, dia ${passou} do histórico`);
