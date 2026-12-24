@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Buscador de projetos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#0b0b0b,#f4f4f4);--mute:light-dark(#5c5c5c,#a6a6a6);--rule:light-dark(#d6d6d6,#333);--soft:light-dark(#f1f1f1,#1b1b1b);--red:#e4002b;--redtext:light-dark(#c80026,#ff5a72)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0}
+h1,h2,.stars b,.logo{font-stretch:112%;font-weight:800;letter-spacing:-.015em}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#titulo:focus{outline:0}
+[hidden]{display:none!important}
+.wrap{max-width:1240px;margin:auto}
+.band{padding-inline:max(5vw,16px)}
+
+/* Busca */
+header{background:var(--red);color:#fff;padding-block:clamp(24px,4vw,44px)}
+header :focus-visible{outline-color:#fff}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;text-wrap:balance}
+form{display:flex;margin-top:22px;background:#fff;border:3px solid #0b0b0b}
+form:focus-within{outline:3px solid #fff;outline-offset:2px}
+form input{flex:1;height:64px;padding:0 20px;border:0;background:none;color:#0b0b0b;font-size:clamp(18px,2.4vw,24px);outline:0}
+form input::placeholder{color:#6a6a6a}
+form button{border:0;background:#0b0b0b;color:#fff;padding:0 clamp(18px,3vw,40px);font-weight:700;cursor:pointer}
+form button:hover{background:#333}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips button{min-height:44px;padding:0 16px;border:2px solid #fff;background:none;color:#fff;font-weight:600;cursor:pointer}
+.chips button:hover{background:#fff;color:#0b0b0b}
+body.home header{min-height:62vh;display:grid;align-items:center}
+body.home h1{font-size:clamp(38px,7vw,84px);max-width:13ch}
+body.buscou h1{font-size:24px}
+body.buscou form{margin-top:12px}
+body.buscou .chips{display:none}
+
+/* Passos da tela inicial */
+.passos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;padding-block:clamp(28px,4vw,56px)}
+.passos h2{font-size:21px;line-height:1.2;border-top:4px solid var(--ink);padding-top:14px;margin-bottom:6px}
+.passos p{color:var(--mute)}
+
+/* Resultados */
+.barra{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;justify-content:space-between;padding-block:24px 18px}
+.barra h2{font-size:clamp(22px,3vw,32px);line-height:1.1}
+.barra p{color:var(--mute);font-size:15px;margin-top:4px}
+.filtros{display:flex;flex-wrap:wrap;gap:10px}
+.filtros label{display:grid;font-size:13px;color:var(--mute);gap:3px}
+select{height:44px;padding:0 10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:0;max-width:100%}
+.lista{list-style:none;padding:0;border-top:4px solid var(--ink)}
+.lista li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:8px 28px;padding-block:22px;border-bottom:1px solid var(--rule)}
+.stars b{display:block;font-size:26px;line-height:1.1;white-space:nowrap}
+.stars span{font-size:13px;color:var(--mute)}
+.lista h3{font-size:21px;line-height:1.25;font-weight:700;overflow-wrap:anywhere}
+.lista h3 button{all:unset;cursor:pointer}
+.lista h3 button:hover{color:var(--redtext);text-decoration:underline;text-underline-offset:3px}
+.lista h3 button:focus-visible{outline:3px solid var(--ink)}
+.dono{color:var(--mute);font-size:14px}
+.resumo{margin-top:8px;max-width:70ch;overflow-wrap:anywhere}
+.fatos{margin-top:8px;color:var(--mute);font-size:14px}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--ink);background:none;color:var(--ink);font-weight:600;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--soft)}
+.btn.forte{background:var(--ink);color:var(--bg)}
+.btn.forte:hover{background:var(--red);border-color:var(--red);color:#fff}
+.mais{display:flex;margin:28px auto 56px}
+.aviso{padding:20px;margin-block:24px;background:var(--soft);border-left:0;max-width:75ch}
+.aviso b{display:block;font-size:19px}
+.aviso .btn{margin-top:14px}
+.espera{height:4px;background:var(--rule);overflow:hidden;margin-top:28px}
+.espera::after{content:"";display:block;width:30%;height:100%;background:var(--red);animation:vai 1.1s infinite ease-in-out}
+@keyframes vai{from{transform:translateX(-100%)}to{transform:translateX(340%)}}
+
+/* Explicação */
+dialog{margin:0 0 0 auto;width:min(720px,100%);max-width:none;height:100%;max-height:none;border:0;padding:0;background:var(--bg);color:var(--ink);overflow-y:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgb(0 0 0/.55)}
+.topo{background:var(--red);color:#fff;padding:20px clamp(16px,4vw,36px) 26px}
+.topo :focus-visible{outline-color:#fff}
+.topo button{display:block;margin-left:auto;min-height:44px;padding:0 14px;border:2px solid #fff;background:none;color:#fff;font-weight:600;cursor:pointer}
+.topo h2{font-size:clamp(28px,5vw,42px);line-height:1.05;margin-top:10px;overflow-wrap:anywhere}
+.topo p{margin-top:8px;overflow-wrap:anywhere}
+.corpo{padding:8px clamp(16px,4vw,36px) 40px}
+.corpo section{padding-block:20px;border-bottom:1px solid var(--rule)}
+.corpo h3{font-size:20px;line-height:1.25;margin-bottom:8px}
+.corpo p,.corpo li{max-width:68ch;overflow-wrap:anywhere}
+.corpo p+p{margin-top:10px}
+.corpo ul{padding-left:20px}
+.corpo li+li{margin-top:6px}
+.corpo li::marker{color:var(--red)}
+.nota{color:var(--mute);font-size:14px}
+pre{margin:10px 0 0;padding:14px;background:var(--soft);overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}
+body.buscou main{min-height:70vh}
+footer{border-top:1px solid var(--rule);padding-block:20px;color:var(--mute);font-size:14px}
+@media(max-width:700px){
+ .passos{grid-template-columns:minmax(0,1fr);gap:22px}
+ .lista li{grid-template-columns:minmax(0,1fr)}
+ .stars{display:flex;align-items:baseline;gap:6px}.stars b{font-size:22px}
+ .filtros{width:100%}.filtros label{flex:1 1 130px}select{width:100%}
+ form input{height:56px;padding:0 14px}
+}
+@media(prefers-reduced-motion:reduce){.espera::after{animation:none;width:100%}}
+</style>
+</head>
+<body class="home">
+<header class="band"><div class="wrap" style="width:100%">
+  <h1>O que você quer encontrar no GitHub?</h1>
+  <form id="form" role="search">
+    <input id="q" type="search" aria-label="O que você procura" placeholder="Ex.: app para logística" autocomplete="off" maxlength="120">
+    <button id="ir">Buscar</button>
+  </form>
+  <div class="chips" id="chips"></div>
+</div></header>
+
+<main class="band"><div class="wrap">
+  <div class="passos" id="passos">
+    <div><h2>Escreva do seu jeito</h2><p>Pode ser em português. A busca também roda em inglês, porque é a língua da maioria dos projetos.</p></div>
+    <div><h2>Veja o que cada um faz</h2><p>Todo resultado aparece com um resumo traduzido, a tecnologia e a data da última atualização.</p></div>
+    <div><h2>Abra a explicação</h2><p>Funções, tecnologias, se pode usar em um negócio e como baixar o código.</p></div>
+  </div>
+  <div id="saida" hidden>
+    <div class="barra">
+      <div><h2 id="titulo" tabindex="-1"></h2><p id="sub"></p></div>
+      <div class="filtros" id="filtros">
+        <label for="ordem">Ordenar<select id="ordem"><option value="rel">Mais relevantes</option><option value="est">Mais estrelas</option><option value="rec">Atualizados há menos tempo</option></select></label>
+        <label for="ling">Linguagem<select id="ling"><option value="">Todas</option></select></label>
+        <label for="lic">Uso<select id="lic"><option value="">Qualquer licença</option><option value="livre">Permite uso comercial</option></select></label>
+      </div>
+    </div>
+    <div id="estado" role="status"></div>
+    <ul class="lista" id="lista"></ul>
+    <button class="btn mais" id="mais" hidden>Mostrar mais</button>
+  </div>
+</div></main>
+<footer class="band"><div class="wrap">Os dados vêm do GitHub na hora da busca. O que você digita e os textos dos projetos passam pelo Google Tradutor, então pode haver erro de tradução.</div></footer>
+
+<dialog id="det" aria-labelledby="dnome"><div class="topo"><button id="fechar">Fechar</button><h2 id="dnome"></h2><p id="ddesc"></p></div><div class="corpo" id="dcorpo"></div></dialog>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const semAcento=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const fmt=n=>n>=1000?(n/1000).toLocaleString('pt-BR',{maximumFractionDigits:n<1e5?1:0})+' mil':String(n);
+const urlOk=u=>/^https?:\/\//i.test(u||'')?u:'';
+const EXEMPLOS=['app para logística','controle de estoque','bot de WhatsApp','sistema para restaurante','gestão financeira pessoal'];
+const POR_VEZ=20;
+
+/* ---------- Tradução ---------- */
+const memo=new Map();
+async function comTempo(url,opt={},ms=12000){
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);
+  try{return await fetch(url,{...opt,signal:c.signal})}finally{clearTimeout(t)}
+}
+async function googleLote(textos,de,para){
+  const r=await comTempo(`https://translate.googleapis.com/translate_a/t?client=gtx&sl=${de}&tl=${para}&format=text`,{method:'POST',body:new URLSearchParams(textos.map(t=>['q',t]))});
+  if(!r.ok)throw Error('tradutor');
+  const j=await r.json();
+  const out=(Array.isArray(j)?j:[j]).map(x=>Array.isArray(x)?x[0]:x);
+  if(out.length!==textos.length||out.some(x=>typeof x!=='string'))throw Error('tradutor');
+  return out;
+}
+// Devolve os textos traduzidos; se o tradutor falhar, devolve null no lugar.
+async function traduzir(textos,de='auto',para='pt'){
+  const chave=t=>de+para+t,falta=[...new Set(textos.filter(t=>t&&!memo.has(chave(t))))];
+  const lotes=[];let atual=[],tam=0;
+  for(const t of falta){if(atual.length&&tam+t.length>4000){lotes.push(atual);atual=[];tam=0}atual.push(t);tam+=t.length}
+  if(atual.length)lotes.push(atual);
+  await Promise.all(lotes.map(async l=>{try{(await googleLote(l,de,para)).forEach((v,i)=>memo.set(chave(l[i]),v))}catch{}}));
+  return textos.map(t=>t?memo.get(chave(t))??null:'');
+}
+async function paraIngles(q){
+  const [g]=await traduzir([q],'pt','en');
+  if(g)return g;
+  try{const j=await(await comTempo('https://api.mymemory.translated.net/get?langpair=pt-BR%7Cen&q='+encodeURIComponent(q))).json();
+    return j.responseStatus==200?j.responseData.translatedText:''}catch{return ''}
+}
+
+/* ---------- Busca ---------- */
+const VAZIAS=new Set('a o as os um uma uns umas de do da dos das para pra pro por com sem em no na nos nas e ou que quero queria buscar busca procurar procuro encontrar algum alguma tipo the an of for to in on with and or that i want find some'.split(' '));
+const GENERICAS=new Set('app apps aplicativo aplicativos aplicacao sistema sistemas projeto projetos software programa site ferramenta plataforma application applications system systems project projects program website tool tools platform'.split(' '));
+const termos=s=>semAcento(s.toLowerCase()).replace(/[^\p{L}\p{N}+#.\-\s]/gu,' ').split(/\s+/).map(t=>t.replace(/^[-.]+|[-.]+$/g,'')).filter(t=>t&&!VAZIAS.has(t)&&!/^(not|and|or)$/.test(t)).slice(0,7);
+class Limite extends Error{constructor(s){super('limite');this.seg=s}}
+async function github(url){
+  let r;try{r=await comTempo('https://api.github.com'+url,{headers:{Accept:'application/vnd.github+json'}},20000)}catch{throw Error('rede')}
+  if(r.status===403||r.status===429){
+    const volta=+r.headers.get('x-ratelimit-reset')*1000-Date.now();
+    throw new Limite(Math.max(5,Math.ceil((volta>0?volta:60000)/1000)));
+  }
+  if(!r.ok)throw Error('github '+r.status);
+  return r.json();
+}
+let S={},vez=0,relogio;
+const cacheBusca=new Map();
+
+async function buscar(q){
+  q=q.trim().replace(/\s+/g,' ');if(!q)return $('q').focus();
+  const eu=++vez;clearInterval(relogio);
+  $('q').value=q;document.title=q+' · Buscador de projetos';
+  document.body.className='buscou';$('passos').hidden=true;$('saida').hidden=false;
+  $('titulo').textContent='Buscando “'+q+'”';$('sub').textContent='';$('filtros').hidden=true;
+  $('estado').innerHTML='<div class="espera"></div>';$('lista').innerHTML='';$('lista').hidden=true;$('mais').hidden=true;
+  try{
+    let res=cacheBusca.get(q.toLowerCase());
+    if(!res){res=await coletar(q);cacheBusca.set(q.toLowerCase(),res)}
+    if(eu!==vez)return;
+    S=res;S.q=q;S.mostrar=POR_VEZ;
+    $('ordem').value='rel';$('lic').value='';
+    $('ling').innerHTML='';linguagens();
+    $('estado').innerHTML='';
+    desenhar();$('titulo').focus({preventScroll:true});
+    if(S.itens.length)lembrar(q);
+  }catch(e){
+    if(eu!==vez)return;
+    $('titulo').textContent='A busca não terminou';
+    if(e instanceof Limite)esperar(q,e.seg);
+    else aviso(e.message==='rede'?'Sem resposta do GitHub':'O GitHub devolveu um erro',e.message==='rede'?'Confira sua internet e tente de novo.':'Tente de novo ou mude as palavras da busca.',q);
+  }
+}
+function linguagens(){
+  const antes=$('ling').value,c={};for(const r of S.itens)if(r.language)c[r.language]=(c[r.language]||0)+1;
+  $('ling').innerHTML='<option value="">Todas</option>'+Object.entries(c).sort((a,b)=>b[1]-a[1]).map(([l,n])=>`<option value="${esc(l)}">${esc(l)} (${n})</option>`).join('');
+  $('ling').value=antes;
+}
+function aviso(t,p,q){
+  $('estado').innerHTML=`<div class="aviso"><b>${esc(t)}</b><span id="avp">${esc(p)}</span><br>${q?'<button class="btn" id="denovo">Tentar de novo</button>':''}</div>`;
+  if(q)$('denovo').onclick=()=>buscar(q);
+}
+function esperar(q,s){
+  aviso('Muitas buscas em pouco tempo','',q);
+  const passo=()=>{if(s<=0){clearInterval(relogio);return buscar(q)}const p=$('avp');if(p)p.textContent=`O GitHub limita as buscas por minuto. Esta será refeita sozinha em ${s--} s.`};
+  passo();relogio=setInterval(passo,1000);
+}
+async function coletar(q){
+  const pt=termos(q),en=termos(await paraIngles(q));
+  if(!pt.length&&!en.length)pt.push(...semAcento(q).split(' '));
+  const consultas=[],add=(t,peso)=>{const s=t.join(' '),id=[...t].sort().join(' ');if(s&&!consultas.some(c=>c.id===id))consultas.push({s,id,peso,pag:0,total:Infinity})};
+  add(pt,1);add(en,1);
+  const nucleo=en.filter(t=>!GENERICAS.has(t));
+  if(nucleo.length)add(nucleo,.7);
+  const nucleoPt=pt.filter(t=>!GENERICAS.has(t));
+  if(consultas.length<3&&nucleoPt.length)add(nucleoPt,.7);
+  const chaves=[...new Set([...pt,...en])].filter(t=>!GENERICAS.has(t)&&t.length>2);
+  const res={mapa:new Map(),itens:[],consultas,chaves,parcial:false};
+  await pagina(res);
+  return res;
+}
+const resta=c=>c.pag*100<Math.min(c.total,1000);
+// Traz a próxima página de cada consulta e junta com o que já foi encontrado.
+async function pagina(res){
+  const cs=res.consultas.filter(resta);
+  const rs=await Promise.allSettled(cs.map(c=>github('/search/repositories?per_page=100&page='+(c.pag+1)+'&q='+encodeURIComponent(c.s))));
+  if(rs.length&&rs.every(r=>r.status==='rejected'))throw rs.find(r=>r.reason instanceof Limite)?.reason||rs[0].reason;
+  res.parcial=rs.some(r=>r.status==='rejected');
+  const novos=new Set();
+  rs.forEach((r,i)=>{if(r.status!=='fulfilled')return;const c=cs[i];
+    r.value.items.forEach((it,p)=>{
+      let x=res.mapa.get(it.id);if(!x){x=Object.assign(it,{nota:0});x.description=(x.description||'').replace(/:[a-z0-9_+-]+:/g,'').trim();res.mapa.set(it.id,x);novos.add(x)}
+      x.nota+=c.peso/(20+c.pag*100+p)});
+    c.pag++;c.total=r.value.total_count});
+  for(const r of novos){
+    const txt=semAcento([r.name,r.description,...(r.topics||[])].join(' ').toLowerCase());
+    if(res.chaves.some(k=>txt.includes(k)))r.nota+=.015;
+    r.nota+=Math.log10(r.stargazers_count+1)*.012;
+    if(!r.description)r.nota-=.03;
+    if(r.archived)r.nota-=.02;
+  }
+  // Os já mostrados ficam no lugar; os novos entram no fim, por relevância.
+  res.itens.push(...[...novos].sort((a,b)=>b.nota-a.nota));
+}
+
+/* ---------- Lista ---------- */
+const LIVRES=new Set(['MIT','Apache-2.0','BSD-2-Clause','BSD-3-Clause','ISC','Unlicense','CC0-1.0','0BSD','BSL-1.0','Zlib','MIT-0','GPL-2.0','GPL-3.0','LGPL-2.1','LGPL-3.0','AGPL-3.0','MPL-2.0','EPL-2.0','EPL-1.0','WTFPL','Artistic-2.0','EUPL-1.2']);
+const spdx=r=>r.license?.spdx_id||'';
+function filtrados(){
+  const l=$('ling').value,li=$('lic').value,o=$('ordem').value;
+  const f=S.itens.filter(r=>(!l||r.language===l)&&(!li||LIVRES.has(spdx(r))));
+  if(o==='est')f.sort((a,b)=>b.stargazers_count-a.stargazers_count);
+  if(o==='rec')f.sort((a,b)=>b.pushed_at<a.pushed_at?-1:1);
+  return f;
+}
+function quando(d){
+  const dias=Math.max(0,Math.floor((Date.now()-new Date(d))/864e5));
+  if(dias<1)return'hoje';if(dias<2)return'ontem';if(dias<31)return`há ${dias} dias`;
+  const m=Math.floor(dias/30.4);if(m<12)return m<2?'há 1 mês':`há ${m} meses`;
+  const a=Math.floor(dias/365.25)||1;return a<2?'há 1 ano':`há ${a} anos`;
+}
+function licCurta(r){const s=spdx(r);return !s?'sem licença':LIVRES.has(s)?'licença '+s:s==='NOASSERTION'?'licença própria':'licença '+s}
+function desenhar(){
+  const f=filtrados(),v=f.slice(0,S.mostrar);
+  $('filtros').hidden=!S.itens.length;
+  $('titulo').textContent=S.itens.length?`${f.length} ${f.length===1?'projeto':'projetos'} para “${S.q}”`:`Nada encontrado para “${S.q}”`;
+  $('sub').textContent='Busca feita por: '+S.consultas.map(c=>c.s).join(' · ')+(S.parcial?'. Parte da busca falhou, então podem faltar projetos.':'');
+  $('lista').hidden=!v.length;
+  $('lista').innerHTML=v.map(r=>`<li><div class="stars"><b>${fmt(r.stargazers_count)}</b><span>${r.stargazers_count===1?'estrela':'estrelas'}</span></div><div>
+    <h3><button data-id="${+r.id}">${esc(r.name)}</button></h3><div class="dono">de ${esc(r.owner?.login)}</div>
+    <p class="resumo" id="r${+r.id}">${esc(r.resumo||r.description||'Lendo a documentação…')}</p>
+    <p class="fatos">${[r.language,'atualizado '+quando(r.pushed_at),licCurta(r),r.archived?'arquivado pelo autor':''].filter(Boolean).map(esc).join(' · ')}</p>
+    <div class="acoes"><button class="btn forte" data-id="${+r.id}" aria-label="Ver explicação de ${esc(r.name)}">Ver explicação</button><a class="btn" href="${esc(urlOk(r.html_url))}" target="_blank" rel="noopener noreferrer">Abrir no GitHub</a></div></div></li>`).join('');
+  if(S.itens.length&&!f.length)$('estado').innerHTML='<div class="aviso"><b>Nenhum projeto com esses filtros</b>Troque a linguagem ou o tipo de uso para ver os outros resultados.</div>';
+  else if(!S.itens.length)$('estado').innerHTML='<div class="aviso"><b>Tente com menos palavras</b>Use só o assunto principal, como “logística” ou “estoque”.</div>';
+  else $('estado').innerHTML='';
+  const sobra=f.length-v.length;
+  $('mais').disabled=false;$('mais').hidden=!sobra&&!S.consultas.some(resta);
+  $('mais').textContent=sobra?`Mostrar mais (${sobra})`:'Buscar mais no GitHub';
+  resumir(v);
+}
+async function resumir(rs){
+  const falta=rs.filter(r=>!r.resumo);if(!falta.length)return;
+  const pinta=r=>{const p=$('r'+r.id);if(p)p.textContent=r.resumo};
+  const com=falta.filter(r=>r.description),sem=falta.filter(r=>!r.description);
+  const tarefa1=(async()=>{const t=await traduzir(com.map(r=>r.description));com.forEach((r,i)=>{r.resumo=t[i]||r.description;pinta(r)})})();
+  // Sem descrição: usa o começo do README.
+  const tarefa2=Promise.all(sem.map(async r=>{
+    const l=ler(await readme(r));const t=l.intro[0]||'';
+    const [p]=t?await traduzir([t]):[''];
+    r.resumo=p||t||'O autor não escreveu uma descrição para este projeto.';pinta(r);
+  }));
+  await Promise.all([tarefa1,tarefa2]);
+}
+
+/* ---------- README ---------- */
+const readmes=new Map();
+function readme(r){
+  if(!readmes.has(r.id))readmes.set(r.id,(async()=>{
+    for(const n of['README.md','readme.md','Readme.md','README.rst','README']){
+      try{const x=await comTempo(`https://raw.githubusercontent.com/${r.full_name}/HEAD/${n}`);if(x.ok)return(await x.text()).slice(0,120000)}catch{return ''}
+    }
+    return '';
+  })());
+  return readmes.get(r.id);
+}
+const puro=s=>{
+  s=s.replace(/!\[[^\]]*\]\([^)]*\)/g,'').replace(/!\[[^\]]*\]\[[^\]]*\]/g,'').replace(/\[([^\]]*)\]\([^)]*\)/g,'$1').replace(/\[([^\]]+)\]\[[^\]]*\]/g,'$1').replace(/<[^>]+>/g,' ').replace(/:[a-z0-9_+-]+:/g,'').replace(/(\*\*|__|`|~~)/g,'').replace(/(^|\s)[*_]([^*_]+)[*_](?=\s|[.,;:]|$)/g,'$1$2');
+  return(new DOMParser().parseFromString(s.replace(/</g,'&lt;'),'text/html').body.textContent||'').replace(/\s+/g,' ').trim();
+};
+const corta=(s,n)=>{if(s.length<=n)return s;const p=s.slice(0,n),f=p.lastIndexOf('. ');return f>n*.5?p.slice(0,f+1):p.slice(0,p.lastIndexOf(' ')>0?p.lastIndexOf(' '):n)+'…'};
+const RX={
+  func:/feature|funcionalidad|funç|recurso|caracter[ií]stica|what it does|what.*(can|do)|highlights|capabilit|modules|módulos|功能|特性/i,
+  sobre:/^(about|overview|introduction|intro|description|sobre|descri|introdu|vis[aã]o geral|resumo|what is|o que é|acerca|what it does|the project|项目介绍|简介|介绍)/i,
+  inst:/install|instala|getting started|quick ?start|setup|set up|como (rodar|executar|usar)|usage|\brun|começando|primeiros passos|快速|安装/i,
+  fora:/licen|contribut|contribui|table of contents|índice|sum[aá]rio|sponsor|author|autor|acknowledg|changelog|screenshots?|contact|support/i};
+function ler(md){
+  const secs=[{t:'',par:[],li:[],cod:[]}];let s=secs[0],buf=[],cod=null;
+  const solta=()=>{const t=puro(buf.join(' '));buf=[];if(t.length>=40&&/\s/.test(t)&&!/^(https?:|\|)/.test(t)&&!/^[-=|\s]+$/.test(t)&&(t.match(/\s[·•|]\s/g)||[]).length<3&&!/terms of service|billing address/i.test(t))s.par.push(t)};
+  const linhas=md.replace(/\r/g,'').replace(/<!--[\s\S]*?-->/g,'').replace(/<(style|script|svg)[\s\S]*?<\/\1>/gi,'').replace(/<h[1-4][^>]*>([\s\S]*?)<\/h[1-4]>/gi,(_,t)=>'\n## '+t.replace(/\s+/g,' ')+'\n').replace(/<(\/?p|\/?div|br|\/?details|\/?summary)[^>]*>/gi,m=>/^<br/i.test(m)?' ':'\n\n').split('\n');
+  for(let i=0;i<linhas.length;i++){
+    const l=linhas[i];
+    if(/^\s*(```|~~~)/.test(l)){solta();if(cod){if(cod.length)s.cod.push(cod.join('\n'));cod=null}else cod=[];continue}
+    if(cod){cod.push(l);continue}
+    const h=l.match(/^\s{0,3}#{1,6}\s+(.*)/)||(/^\s*(={3,}|-{3,})\s*$/.test(linhas[i+1]||'')&&l.trim()&&!/^\s*[|\-*]/.test(l)?[0,l]:null);
+    if(h){solta();s={t:puro(h[1]).replace(/#+$/,'').replace(/^[^\p{L}\p{N}]+/u,''),par:[],li:[],cod:[]};secs.push(s);continue}
+    if(/^\s*(={3,}|-{3,}|\*{3,})\s*$/.test(l)||/^\s*\|/.test(l)||/^\s*\[[^\]]+\]:/.test(l)||/^\s*\.\. /.test(l)){solta();continue}
+    const li=l.match(/^\s*(?:[-*+]|\d+[.)])\s+(.*)/);
+    if(li){solta();const t=puro(li[1].replace(/^\[[ x]\]\s*/i,''));if(t.length>2)s.li.push(t);continue}
+    if(!l.trim()){solta();continue}
+    buf.push(l.replace(/^\s*>\s?/,'').replace(/^\[!\w+\]/,''));
+  }
+  solta();
+  const boas=secs.filter(x=>!RX.fora.test(x.t));
+  const sobre=boas.filter(x=>RX.sobre.test(x.t)).flatMap(x=>x.par);
+  const inicio=boas.slice(0,3).filter(x=>!RX.inst.test(x.t)).flatMap(x=>x.par);
+  const intro=[];let n=0;
+  for(const p of[...new Set([...inicio.slice(0,2),...sobre,...inicio])]){if(n>900||intro.length>=4)break;const c=corta(p,600);intro.push(c);n+=c.length}
+  // Junta as listas da seção de funções e das subseções logo abaixo dela.
+  let func=[];const i=boas.findIndex(x=>RX.func.test(x.t)&&!RX.inst.test(x.t));
+  if(i>=0)for(let k=i;k<Math.min(boas.length,i+7)&&func.length<10;k++){
+    if(k>i&&(RX.inst.test(boas[k].t)||/tech|stack|tecnolog|requi|architect/i.test(boas[k].t)))break;
+    if(boas[k].li.length)func.push(...boas[k].li);else if(k>i&&boas[k].par[0])func.push(boas[k].t+': '+boas[k].par[0]);
+  }
+  func=[...new Set(func)].slice(0,10).map(t=>corta(t,220));
+  const cmd=boas.find(x=>RX.inst.test(x.t)&&!/test|lint/i.test(x.t)&&x.cod.length&&!/cypress|phpunit/i.test(x.cod[0]))?.cod[0]||'';
+  return{intro,func,cmd:cmd.split('\n').slice(0,14).join('\n').slice(0,900)};
+}
+
+/* ---------- Explicação ---------- */
+const LING={Kotlin:'linguagem muito usada em apps Android',Java:'linguagem comum em sistemas de empresas e apps Android',Swift:'linguagem dos apps para iPhone e Mac',Dart:'linguagem do Flutter, usada em apps para Android e iPhone',JavaScript:'linguagem da web, usada em sites e servidores',TypeScript:'versão do JavaScript com checagem de tipos, usada em sites e servidores',Python:'linguagem comum em automação, dados, IA e servidores',PHP:'linguagem comum em sites e sistemas web',Ruby:'linguagem usada em sistemas web','C#':'linguagem da Microsoft, usada em sistemas, sites e jogos',Go:'linguagem usada em servidores e infraestrutura',Rust:'linguagem de alto desempenho','C++':'linguagem de alto desempenho',C:'linguagem de baixo nível',HTML:'páginas web',CSS:'visual de páginas web',Vue:'telas de sistemas web',Svelte:'telas de sistemas web','Jupyter Notebook':'cadernos de análise de dados em Python',Shell:'scripts de terminal',R:'linguagem de estatística','Visual Basic .NET':'linguagem de programas para Windows','Objective-C':'linguagem de apps para iPhone e Mac'};
+function licenca(r){
+  const s=spdx(r),n=r.license?.name||s;
+  if(!s)return'O GitHub não encontrou uma licença. Sem ela, o autor mantém todos os direitos: dá para ler o código, mas peça autorização antes de usar em um produto.';
+  if(s==='NOASSERTION')return'O projeto tem uma licença que o GitHub não reconheceu. Leia o arquivo de licença antes de usar, porque ela pode proibir uso comercial.';
+  if(/^AGPL/.test(s))return`Permite uso comercial (${n}). Se você modificar e oferecer como serviço online, precisa liberar o seu código também.`;
+  if(/^GPL/.test(s))return`Permite uso comercial (${n}). Se você distribuir uma versão modificada, precisa liberar o código dela com a mesma licença.`;
+  if(/^(LGPL|MPL|EPL|EUPL)/.test(s))return`Permite uso comercial (${n}). Mudanças feitas no próprio código do projeto precisam ser compartilhadas se você distribuir.`;
+  if(LIVRES.has(s))return`Permite usar, modificar e vender (${n}). Em geral, basta manter o aviso de autoria e de licença.`;
+  return`A licença é ${n}. Leia as condições antes de usar em um negócio.`;
+}
+function situacao(r){
+  const d=(Date.now()-new Date(r.pushed_at))/864e5,q='A última atualização do código foi '+quando(r.pushed_at)+'.';
+  if(r.archived)return'O autor arquivou o projeto, então ele não recebe mais mudanças. '+q;
+  return q+(d<90?' O projeto parece ativo.':d<400?' O ritmo parece lento.':' Pode estar abandonado.');
+}
+let vezDet=0,focoAntes;
+async function abrir(r){
+  const eu=++vezDet;focoAntes=document.activeElement;
+  const zip=`https://github.com/${r.full_name}/archive/refs/heads/${encodeURIComponent(r.default_branch||'main').replace(/%2F/g,'/')}.zip`,site=urlOk(r.homepage);
+  $('dnome').textContent=r.name;$('ddesc').textContent=r.resumo||r.description||'';
+  const temas=(r.topics||[]).slice(0,12);
+  $('dcorpo').innerHTML=`<div class="acoes"><a class="btn forte" href="${esc(urlOk(r.html_url))}" target="_blank" rel="noopener noreferrer">Abrir no GitHub</a>${site?`<a class="btn" href="${esc(site)}" target="_blank" rel="noopener noreferrer">Site do projeto</a>`:''}<a class="btn" href="${esc(zip)}" rel="noopener noreferrer">Baixar código (ZIP)</a></div>
+  <div id="dtexto"><section><h3>O que é</h3><p>Lendo a documentação do projeto…</p><div class="espera"></div></section></div>
+  <section><h3>Com o que foi feito</h3><p>${r.language?`Principalmente ${esc(r.language)}${Object.hasOwn(LING,r.language)?', '+LING[r.language]:''}.`:'O GitHub não identificou a linguagem principal.'}</p>${temas.length?`<p class="nota">Temas marcados pelo autor: ${temas.map(esc).join(', ')}.</p>`:''}</section>
+  <section><h3>Posso usar no meu negócio?</h3><p>${esc(licenca(r))}</p></section>
+  <section><h3>Ainda é mantido?</h3><p>${esc(situacao(r))}</p><p class="nota">${r.stargazers_count.toLocaleString('pt-BR')} estrelas, ${r.forks_count.toLocaleString('pt-BR')} cópias (forks) e ${r.open_issues_count.toLocaleString('pt-BR')} pendências abertas. Criado em ${new Date(r.created_at).getFullYear()}.</p></section>
+  <div id="dcmd"></div>`;
+  if(!$('det').open)$('det').showModal();$('det').scrollTop=0;document.documentElement.style.overflow='hidden';
+  const l=ler(await readme(r));
+  const base=[r.description||'',...l.intro,...l.func],t=await traduzir(base);
+  if(eu!==vezDet)return;
+  const falhou=base.some((b,i)=>b&&t[i]===null),pt=base.map((b,i)=>t[i]??b);
+  $('ddesc').textContent=pt[0]||r.resumo||'';
+  const intro=pt.slice(1,1+l.intro.length),func=pt.slice(1+l.intro.length);
+  const paras=intro.length?intro:pt[0]?[pt[0]]:[];
+  $('dtexto').innerHTML=`<section><h3>O que é</h3>${paras.length?paras.map(p=>`<p>${esc(p)}</p>`).join(''):'<p>O autor não escreveu uma descrição nem uma documentação que dê para resumir. Só olhando o código no GitHub para saber o que ele faz.</p>'}${paras.length&&!l.intro.length?'<p class="nota">A documentação não traz uma explicação maior que esta.</p>':''}${falhou?'<p class="nota">O tradutor não respondeu, então parte do texto está no idioma original.</p>':''}</section>${func.length?`<section><h3>O que ele faz</h3><ul>${func.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></section>`:''}`;
+  $('dcmd').innerHTML=l.cmd?`<section><h3>Como começar</h3><p>Primeiros comandos indicados pelo autor. Confira a página do projeto antes de rodar no seu computador.</p><pre tabindex="0">${esc(l.cmd)}</pre></section>`:'';
+}
+
+/* ---------- Ligações ---------- */
+function lembrar(q){try{const l=[q,...recentes().filter(x=>x.toLowerCase()!==q.toLowerCase())].slice(0,5);localStorage.setItem('buscas',JSON.stringify(l))}catch{}}
+function recentes(){try{const l=JSON.parse(localStorage.getItem('buscas')||'[]');return Array.isArray(l)?l.filter(x=>typeof x==='string'):[]}catch{return[]}}
+function chips(){const l=[...new Set([...recentes(),...EXEMPLOS])].slice(0,6);$('chips').innerHTML=l.map(x=>`<button type="button">${esc(x)}</button>`).join('')}
+const ir=q=>{q=q.trim();if(!q)return $('q').focus();const h='#'+encodeURIComponent(q);if(location.hash===h)buscar(q);else location.hash=h};
+function rota(){
+  let q='';try{q=decodeURIComponent(location.hash.slice(1))}catch{}
+  if($('det').open)$('det').close();
+  if(q)return buscar(q);
+  vez++;clearInterval(relogio);document.body.className='home';document.title='Buscador de projetos';$('passos').hidden=false;$('saida').hidden=true;$('q').value='';chips();$('q').focus({preventScroll:true});
+}
+$('form').onsubmit=e=>{e.preventDefault();ir($('q').value)};
+$('chips').onclick=e=>{const b=e.target.closest('button');if(b)ir(b.textContent)};
+$('lista').onclick=e=>{const b=e.target.closest('button[data-id]');if(b){const r=S.itens.find(x=>x.id===+b.dataset.id);if(r)abrir(r)}};
+for(const id of['ordem','ling','lic'])$(id).onchange=()=>{S.mostrar=POR_VEZ;desenhar()};
+$('mais').onclick=async()=>{
+  const n=$('lista').children.length,b=$('mais'),eu=vez;
+  if(filtrados().length<=n){
+    b.disabled=true;b.textContent='Buscando mais…';
+    try{await pagina(S)}catch(e){if(eu===vez){b.disabled=false;b.textContent=e instanceof Limite?`Limite do GitHub: tente de novo em ${e.seg} s`:'Falhou. Tentar de novo'}return}
+    if(eu!==vez)return;
+    linguagens();
+  }
+  S.mostrar=n+POR_VEZ;desenhar();$('lista').children[n]?.querySelector('button')?.focus({preventScroll:true});
+};
+$('fechar').onclick=()=>$('det').close();
+$('det').onclick=e=>{if(e.target===$('det'))$('det').close()};
+$('det').onclose=()=>{if($('det').open)return;vezDet++;document.documentElement.style.overflow='';focoAntes?.focus?.({preventScroll:true})};
+addEventListener('hashchange',rota);
+rota();
+}
+</script>
+</body>
+</html>
